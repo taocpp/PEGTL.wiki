@@ -1,0 +1,1 @@
+Copyright (c) 2014-2015 Dr. Colin Hirsch and Daniel Frey

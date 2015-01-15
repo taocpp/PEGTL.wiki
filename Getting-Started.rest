@@ -2,12 +2,10 @@ Prerequisites
 =============
 
 The PEGTL makes extensive use of some C++11 features.
-It has been tested with the following compilers:
+It has been tested with g++ 4.8 or later with ``--std=c++11``.
+It might also work with other sufficiently modern compilers.
 
-- G++ 4.8 or later with ``--std=c++11``.
-- Clang 3.2 or later with ``--std=c++11``.
-
-The PEGTL is written with an emphasis on clean code and is compatible with the ``-pedantic``, ``-Wall``, ``-Wextra`` and ``-Werror`` compiler switches found in these compilers.
+The PEGTL is written with an emphasis on clean code and is compatible with the ``-pedantic``, ``-Wall``, ``-Wextra`` and ``-Werror`` compiler switches found in gcc.
 
 Since the PEGTL is a header-only library not much needs to be done in terms of installation:
 

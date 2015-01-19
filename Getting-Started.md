@@ -77,10 +77,6 @@ Compile the program either manually with something like
 ```sh
 $ g++ --std=c++11 -I. source/hello_world.cc -o hello_world
 ```
-or using the included `Makefile` via
-```sh
-$ make build/source/hello_world
-```
 and then invoke it as follows:
 ```sh
 $ ./hello_world 'Hello, world!'

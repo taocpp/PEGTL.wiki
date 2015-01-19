@@ -1,8 +1,9 @@
-## Changes from 0.x
+## 2014 Refactoring
 
-The versions of the PEGTL hosted here on GitHub are significantly refactored compared to the previous versions 0.x of the PEGTL.
-The most important changes are:
+In 2014 the 0.x versions of the PEGTL were significantly refactored.
+The important changes are listed below.
 
+- Deprecated old site on Google code and published new version on GitHub.
 - Removed the semi-automatic pretty-printing of grammar rules, the demangled class names are used by default.
 - Renamed some of the classes that have more words in their name to use an underscore, e.g. `ifmust<>` is now `if_must<>`.
 - The input layer was simplified and can only parse memory blocks and files which allows for some optimisations, with possible future work in this area to find a more generic solution if necessary.
@@ -26,4 +27,4 @@ The most important changes are:
 
 Given the possible complexity of PEGs the relatively straightforward infinite loop analysis will not always give the correct result. It has however proven useful in finding issues with grammars converted from other, more descriptive (rather than imperative) forms where such infinite loops are not an issue.
 
-The previous versions of the PEGTL with versions 0.x can still be found at http://code.google.com/p/pegtl.
+The previous 0.x versions of the PEGTL can still be found at http://code.google.com/p/pegtl.

@@ -72,12 +72,14 @@ int main( int argc, char * argv[] )
 
 Assuming you are in the main directory of the PEGTL,
 the above source can be found in the `source/` directory.
-Compile the program either manually with something like
+Compile the program with something like
 
 ```sh
 $ g++ --std=c++11 -I. source/hello_world.cc -o hello_world
 ```
+
 and then invoke it as follows:
+
 ```sh
 $ ./hello_world 'Hello, world!'
 Good bye, world!
@@ -88,4 +90,5 @@ terminate called after throwing an instance of 'pegtl::parse_error'
   what():  pegtl: parse error matching rule hello::prefix reading 'argv[ 1 ]' number 1 offset 0
 Aborted (core dumped)
 ```
+
 Frequently an application will include a top-level `try-catch` block to handle the exception.

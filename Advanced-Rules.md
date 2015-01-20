@@ -22,7 +22,7 @@ struct simple_rule
 };
 ```
 
-Here is an excerpt from the included example program `source/modulus_match.cc` that shows a simple custom rule.
+Here is an excerpt from the included example program `examples/modulus_match.cc` that shows a simple custom rule.
 The - slightly artificial - rule `my_rule` uses three important `input` methods,
 
 1. first `size()` to check whether the input is not empty,
@@ -95,7 +95,7 @@ struct complex_rule
 };
 ```
 
-The following excerpt from the included example program `source/dynamic_match.cc` shows a complex custom rule that itself makes use of a state argument.
+The following excerpt from the included example program `examples/dynamic_match.cc` shows a complex custom rule that itself makes use of a state argument.
 This is necessary to cleanly implement dynamic matching, i.e. where (set of) string(s) that a rule is intended to match depends on some run-time data structure rather than some compile-time type (the latter of which includes all template arguments).
 
 The aim is to parse a kind of *long string literal*, an arbitrary string literal that does not require escaping of any special characters, as is common in many scripting languages.
@@ -227,11 +227,11 @@ int main( int argc, char * argv[] )
 ...we can see the grammar in action in the shell:
 
 ```sh
-$ build/source/dynamic_match '[foo["[bla]"]foo]'
+$ build/examples/dynamic_match '[foo["[bla]"]foo]'
 long literal mark was: foo
 long literal body was: "[bla]"
 
-$ build/source/dynamic_match '["fraggle"["[foo["]"fraggle"]'
+$ build/examples/dynamic_match '["fraggle"["[foo["]"fraggle"]'
 long literal mark was: "fraggle"
 long literal body was: "[foo["
 ```

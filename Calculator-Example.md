@@ -1,11 +1,11 @@
-This page contains the complete documented source code from the included `source/calculator.cc` example application.
+This page contains the complete documented source code from the included `examples/calculator.cc` example application.
 It shows how a calculator that parses arithmetic expressions given as command line arguments can be realised with the PEGTL.
 
 The implementation uses `long` integers as data type for all calculations, and understands all binary arithmetic operators from the C programming language.
 In addition, round brackets can be used to change the evaluation order.
 
 ```sh
-$ build/source/calculator  "2 + 3 * -7"  "(2 + 3) * 7"
+$ build/examples/calculator  "2 + 3 * -7"  "(2 + 3) * 7"
 -19
 35
 ```

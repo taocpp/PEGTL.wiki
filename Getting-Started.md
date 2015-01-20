@@ -71,11 +71,11 @@ int main( int argc, char * argv[] )
 ```
 
 Assuming you are in the main directory of the PEGTL,
-the above source can be found in the `source/` directory.
+the above source can be found in the `examples/` directory.
 Compile the program with something like
 
 ```sh
-$ g++ --std=c++11 -I. source/hello_world.cc -o hello_world
+$ g++ --std=c++11 -I. examples/hello_world.cc -o hello_world
 ```
 
 and then invoke it as follows:

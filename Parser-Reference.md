@@ -195,6 +195,8 @@ public:
 };
 ```
 
+The `mmap_parser` is only included when compiling with GCC or Clang.
+
 ```c++
 class mmap_parser
 {

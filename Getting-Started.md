@@ -21,6 +21,12 @@ Since the PEGTL is a header-only library not much needs to be done in terms of i
 The `Makefile` and `.cc`-files included in the PEGTL distribution archive serve as practical examples on how to develop grammars and applications with the PEGTL.
 Invoking `make` in the main PEGTL directory builds all included example programs and builds and runs all unit tests.
 
+The following limitations exist when **not** compiling with GCC or Clang.
+
+- The demangling of class names for error messages is not performed and the mangled name used.
+
+- The `::mmap(2)`-based file reader is not included (but the `std::fread(3)`-based reader is).
+
 ## Hello, world!
 
 Since the PEGTL is a parser library, here is an "inverse hello world" example that parses,

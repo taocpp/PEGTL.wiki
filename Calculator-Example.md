@@ -22,6 +22,7 @@ Some actions merely push something onto a stack, while other actions apply some 
 #include <vector>
 #include <cassert>
 #include <iostream>
+#include <functional>
 
 // Include the main parts of the PEGTL.
 

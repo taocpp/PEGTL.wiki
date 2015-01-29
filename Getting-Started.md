@@ -3,12 +3,15 @@
 The PEGTL makes extensive use of some C++11 features.
 The PEGTL was developed and tested with GCC 4.8 on Mac OS X and Linux.
 
-It requires the `--std=c++11` compiler switch and should also be compatible with newer versions of GCC.
+It requires the `--std=c++11` compiler switch and should also be compatible with newer versions of GCC as well as reasonably recent versions of Clang.
 It might also work with other compilers with good C++11 support on any sufficiently compatible platform.
 
-The PEGTL is written with an emphasis on clean code and is compatible with the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches.
+The PEGTL is written with an emphasis on clean code and is compatible with the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches, which are also used by the included `Makefile` by default.
 
-Since the PEGTL is a header-only library not much needs to be done in terms of installation:
+## Compilation
+
+Since the PEGTL is a header-only library, _it doesn't itself need to be compiled_.
+In terms of installation for use in other projects, the following steps are required.
 
 - The `pegtl/` directory and `pegtl.hh` header should be copied somewhere, e.g.
 
@@ -20,6 +23,11 @@ Since the PEGTL is a header-only library not much needs to be done in terms of i
 
 The `Makefile` and `.cc`-files included in the PEGTL distribution archive serve as practical examples on how to develop grammars and applications with the PEGTL.
 Invoking `make` in the main PEGTL directory builds all included example programs and builds and runs all unit tests.
+
+## Limitations
+
+The `Makefile` is as simple as possible, but should manage to build the examples and unit tests on Linux with GCC and on Mac OS X with Apple's Clang.
+When running into problems using other combinations, please consult the `Makefile` for customising the build process.
 
 The following limitations exist when **not** compiling with GCC or Clang.
 

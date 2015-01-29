@@ -23,7 +23,7 @@ Invoking `make` in the main PEGTL directory builds all included example programs
 
 The following limitations exist when **not** compiling with GCC or Clang.
 
-- The demangling of class names for error messages is not performed and the mangled name used.
+- The demangling of class names for error messages is not performed (the mangled name is used instead).
 
 - The `::mmap(2)`-based file reader is not included (but the `std::fread(3)`-based reader is).
 

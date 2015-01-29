@@ -26,7 +26,7 @@ Invoking `make` in the main PEGTL directory builds all included example programs
 
 ## Limitations
 
-The `Makefile` is as simple as possible, but should manage to build the examples and unit tests on Linux with GCC and on Mac OS X with Apple's Clang.
+The `Makefile` is as simple as possible, but should manage to build the examples and unit tests on Linux with GCC and on Mac OS X with Clang (as supplied by Apple).
 When running into problems using other combinations, please consult the `Makefile` for customising the build process.
 
 The following limitations exist when **not** compiling with GCC or Clang.

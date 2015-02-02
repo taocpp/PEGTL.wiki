@@ -1,9 +1,19 @@
 ## Prerequisites
 
 The PEGTL makes extensive use of some C++11 features.
-The PEGTL was developed and tested with GCC 4.8 on Mac OS X and Linux.
+It was tested out-of-the-box with:
 
-It requires the `--std=c++11` compiler switch and should also be compatible with newer versions of GCC as well as reasonably recent versions of Clang.
+* GCC 4.8
+* Clang 3.5
+* Visual Studio 2015
+
+on
+
+* Linux
+* Mac OS X
+* Windows
+
+It requires the `--std=c++11` compiler switch and is compatible with all newer versions of GCC and reasonably recent versions of Clang.
 It might also work with other compilers with good C++11 support on any sufficiently compatible platform.
 
 The PEGTL is written with an emphasis on clean code and is compatible with the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches, which are also used by the included `Makefile` by default.

@@ -84,7 +84,7 @@ The `match()`-method in a complex rule takes the following form.
 struct complex_rule
 {
    // Optional; explained in the section on Grammar Analysis:
-   using internal_t =
+   using analyze_t =
 
    template< pegtl::error_mode E,
              template< typename ... > class Action,

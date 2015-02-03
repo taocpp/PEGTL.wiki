@@ -41,11 +41,11 @@ This "something" consists of a classification of the rules according to the foll
 ```c++
 enum class rule_type : char
 {
+   CONSUMES,
+   OPTIONAL,
+
    CONJUNCTION,
    DISJUNCTION,
-
-   CAN_SUCCEED_WITHOUT_CONSUME,
-   ALWAYS_CONSUMES_WHEN_SUCCEEDS,
 
    RULE_UNTIL,
    RULE_IF_THEN_ELSE,
@@ -55,25 +55,29 @@ enum class rule_type : char
 
 The process to provide the enum value and the type list to the `analyze()`-function has two stages.
 
-1. The rules must contain an `internal_t` type member that is the type of a parser rule.
-2. There must be an overload of `pegtl::analysis::insert_rule()` for the type `internal_t`.
+1. The rules must contain an `analyze_t` type member that is usually one of the classes defined in `pegtl/analysis/rule_class.hh`.
+2. There must be an overload of `pegtl::analysis::insert_rule()` for the type of `analyze_t`, which is usually already present.
 
-All rules that are part of a grammar that is to be analysed with `analyze()` need an `internal_t` member type,
-however the `internal_t` member type of a rule class X is often for a *different* rule class Y of equal parsing semantics!
+All rules that are part of a grammar that is to be analysed with `analyze()` need an `analyze_t` member type.
 
-(For example rules like `one` and `ranges` behave just like `any` regarding their behaviour of never succeeding without consuming input, therefore all three classes have the same `internal_t` of `any`; similarly rules like `control` and `action` behave just like `seq` and have a corresponding `internal_t`.)
-
-For all rule classes that are used for an `internal_t`, an appropriate `insert_rule()`-overload must exist and make an appropriate entry into a data structure that describes the grammar in the simplified way explained at the beginning of this section, including all sub-rules, if any.
+For all types that are used as `analyze_t`, an `insert_rule()`-overload must exist and make an appropriate entry into a data structure that describes the grammar in the simplified way explained at the beginning of this section.
+This data structure includes all sub-rules, if present, for inductively following the structure of the grammar.
 
 ## Custom Rules
 
-For many custom rules it will be sufficient to let them pose as different rule via their `internal_t` member type.
+For most custom rules it will be sufficient to copy an `analyze_t` definition from a similar, already included, parsing rule.
 
-All custom rules that are guaranteed to consume input when returning `true` from their `match()`-functions can use the `internal_t` from `pegtl::ascii::any`, without the need to implement a dedicated `pegtl::analysis::insert_rule()` overload.
+Custom rules that are guaranteed to consume input when returning `true` from their `match()`-functions can use `pegtl::analysis::consumes<>` for their `analyze_t`.
+
+Custom rules that might return `true` from their `match()`-functions without consuming input can use `pegtl::analysis::optional<>` for their `analyze_t`.
+
+If the custom rule - directly or indirectly - calls `match()` on other rules, these rules must be supplied as template parameters to `pegtl::analysis::consumes<>` or similar, as is always the case in the following, third frequently-used possibility:
+
+Custom rules whose consumption depends on the consumption of a sequence of sub-rules can use `pegtl::analysis::conjunction< ... >` with the sub-rules as template parameters.
 
 For all other rules, it should first be checked whether any other rule in the PEGTL has an equal behaviour regarding the properties that are relevant to the `analyze()`-function.
-If such a rule exists, it can be used for `internal_t`.
+If such a rule exists, its `analyze_t` can be recycled.
 
-Otherwise the rule itself should be used for `internal_t`, and a custom `insert_rule()`-overload must be implemented, too.
+Otherwise the rule itself should be used for `analyze_t`, and a custom `insert_rule()`-overload must be implemented.
 In this not very frequent case, the implementations of `insert_rule()` contained in the PEGTL should be studied to understand how to proceed.
 If the rule goes beyond what is currently possible or other questions remain, please contact the authors at **pegtl (at) colin-hirsch.net**.

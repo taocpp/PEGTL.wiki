@@ -48,6 +48,7 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 ###### `if_must< R, S, ... >`
 
 * Attempts to match `R` and depending on the result proceeds with either `must< S, ... >` or `failure`.
+* Equivalent to `seq< R, must< S, ... > >`.
 * Equivalent to `if_then_else< R, must< S, ... >, failure >`.
 
 ###### `if_must_else< R, S, T >`
@@ -55,24 +56,31 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Attempts to match `R` and depending on the result proceeds with either `must< S >` or `must< T >`.
 * Equivalent to `if_then_else< R, must< S >, must< T > >`.
 
-###### `if_then< R, S, ... >`
-
-* Equivalent to `if_then_else< R, seq< S, ... >, success >`.
-
 ###### `if_then_else< R, S, T >`
 
 * Equivalent to `sor< seq< R, S >, seq< not_at< R >, T > >`.
 
-###### `list< R, S, T = success >`
+###### `list< R, S >`
 
-* Matches a list of `R` separated by `S` where each `R` can be padded by `T`.
-* Equivalent to `pad< seq< R, star< pad< S, T >, R > >, T >`.
+* Matches a non-empty list of `R` separated by `S`.
+* Equivalent to `seq< R, star< S , R > >`.
 
-###### `list_must< R, S, T = success >`
+###### `list< R, S, P >`
 
-* Matches a list of `R` separated by `S` where each `R` can be padded by `T`.
-* Similar to `list< R, S, T >`, but if there is an `S` it **must** be followed by an `R`.
-* Equivalent to `pad< seq< R, star< if_must< pad< S, T >, R > > >, T >`.
+* Matches a non-empty list of `R` separated by `S` where each `S` can be padded by `P`.
+* Equivalent to `seq< R, star< pad< S, P >, R > >`.
+
+###### `list_must< R, S >`
+
+* Matches a non-empty list of `R` separated by `S`.
+* Similar to `list< R, S >`, but if there is an `S` it **must** be followed by an `R`.
+* Equivalent to `seq< R, star< if_must< S, R > > >`.
+
+###### `list_must< R, S, P >`
+
+* Matches a non-empty list of `R` separated by `S` where each `R` can be padded by `P`.
+* Similar to `list< R, S, P >`, but if there is an `S` it **must** be followed by an `R`.
+* Equivalent to `seq< R, star< if_must< pad< S, P >, R > > >`.
 
 ###### `must< R, ... >`
 
@@ -94,6 +102,11 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 
 * Matches an `R` that can be padded by arbitrary many `S` on the left and `T` on the right.
 * Equivalent to `seq< star< S >, R, star< T > >`.
+
+###### `pad_opt< R, P >`
+
+* Matches an optional `R` that can be padded by arbitrary many `P` or just arbitrary many `P`.
+* Equivalent to `seq< star< P >, opt< R, star< P > > >`.
 
 ###### `plus< R, ... >`
 
@@ -142,6 +155,10 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 ###### `star< R, ... >`
 
 * Matches `seq< R, ... >` as often as possible and always succeeds.
+
+###### `star_must< R, S, ... >`
+
+* Equivalent to `star< if_must< R, S, ... > >`.
 
 ###### `try_catch< R, ... >`
 

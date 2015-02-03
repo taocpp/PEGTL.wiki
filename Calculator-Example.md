@@ -243,7 +243,7 @@ namespace calculator
 
    struct infix
    {
-      using internal_t = infix;
+      using analyze_t = infix;
 
       template< error_mode E,
                 template< typename ... > class Action,

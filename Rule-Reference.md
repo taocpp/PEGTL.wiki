@@ -78,9 +78,19 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 
 ###### `list_must< R, S, P >`
 
-* Matches a non-empty list of `R` separated by `S` where each `R` can be padded by `P`.
+* Matches a non-empty list of `R` separated by `S` where each `S` can be padded by `P`.
 * Similar to `list< R, S, P >`, but if there is an `S` it **must** be followed by an `R`.
 * Equivalent to `seq< R, star< if_must< pad< S, P >, R > > >`.
+
+###### `list_tail< R, S >`
+
+* Matches a non-empty list of `R` separated by `S` with optional trailing `S`.
+* Equivalent to `seq< list< R, S >, opt< S > >`.
+
+###### `list_tail< R, S, P >`
+
+* Matches a non-empty list of `R` separated by `S` with optional trailing `S` and padding `P` inside the list.
+* Equivalent to `seq< list< R, S, P >, opt< star< P >, S > >`.
 
 ###### `must< R, ... >`
 

@@ -53,9 +53,9 @@ Depending on what happens during the attempt to match `R`, one of the other thre
 The `raise()`-control-hook-function *must* throw an exception.
 For most parts of the PEGTL the exception class is irrelevant and any user-defined data type can be thrown by a user-defined control hook.
 
-The `try_catch` and `at_try_catch` rules only catch exceptions of type `pegtl::parse_error`!
+The `try_catch` rule only catches exceptions of type `pegtl::parse_error`!
 
-When custom exception types are used then `try_catch_type` and `at_try_catch_type` must be used with the custom exception class that they are supposed to catch as first template argument.
+When custom exception types are used then `try_catch_type` must be used with the custom exception class that they are supposed to catch as first template argument.
 
 ## Debugging and Tracing
 

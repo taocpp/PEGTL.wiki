@@ -22,14 +22,6 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Consumes nothing, i.e. rewinds after matching.
 * Disables all actions.
 
-###### `at_try_catch< R, ... >`
-
-* Equivalent to `at< try_catch< R, ... > >`.
-
-###### `at_try_catch_type< E, R, ... >`
-
-* Equivalent to `at< try_catch_type< E, R, ... > >`.
-
 ###### `control< C, R, ... >`
 
 * Equivalent to `seq< R, ... >`, but:

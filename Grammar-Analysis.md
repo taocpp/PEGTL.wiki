@@ -15,7 +15,7 @@ const size_t issues_found = pegtl::analyze< my_grammar >();
 
 The `analyze()`-function returns the number of issues found and writes some information about them to `std::cout`.
 
-Analysing a grammar is usually only done while developing and debugging a grammar, or after every change to the rules.
+Analysing a grammar is usually only done while developing and debugging a grammar, or after changing it.
 
 Regarding the kinds of issues that are detected, consider the following example grammar rules.
 
@@ -35,49 +35,33 @@ Due to the differences regarding backtracking and non-deterministic behaviour, t
 
 ## Background
 
-In order to look for infinte loops in a grammar, the `analyze()`-function needs to know something about all the rules in the grammar.
-This "something" consists of a classification of the rules according to the following enum, plus, for non-atomic rules, a type list with all the sub-rules.
+In order to look for infinte loops in a grammar, the `analyze()`-function needs some information about all rules in the grammar.
+This "information" consists of a classification of the rules according to the following enum, plus, for non-atomic rules, a list of the sub-rules.
 
 ```c++
+// namespace pegtl::analysis
+
 enum class rule_type : char
 {
-   CONSUMES,
-   OPTIONAL,
+   CONSUMES,  // Always consumes in case of success.
+   OPTIONAL,  // Can succeed without consuming.
 
-   CONJUNCTION,
-   DISJUNCTION,
+   CONJUNCTION,  // Rule succeeds if all sub-rules succeed.
+   DISJUNCTION,  // Rule can succeed if a sub-rule succeeds.
 
-   RULE_UNTIL,
-   RULE_IF_THEN_ELSE,
-   RULE_IF_MUST_ELSE
+   RULE_UNTIL,  // Special handling of the until rule.
+   RULE_IF_THEN_ELSE  // Special handling of the if-rules.
 };
 ```
 
-The process to provide the enum value and the type list to the `analyze()`-function has two stages.
+This enum value and rule list are provided to the `analyze()`-function via an `analyze_t` type member that all rules that are part of a grammar that is to be analysed with `analyze()` need to define.
 
-1. The rules must contain an `analyze_t` type member that is usually one of the classes defined in `pegtl/analysis/rule_class.hh`.
-2. There must be an overload of `pegtl::analysis::insert_rule()` for the type of `analyze_t`, which is usually already present.
-
-All rules that are part of a grammar that is to be analysed with `analyze()` need an `analyze_t` member type.
-
-For all types that are used as `analyze_t`, an `insert_rule()`-overload must exist and make an appropriate entry into a data structure that describes the grammar in the simplified way explained at the beginning of this section.
-This data structure includes all sub-rules, if present, for inductively following the structure of the grammar.
+At the beginning of an `analyze()`-run the function `R::analyze_t::insert()` is called for all rules `R` in the grammar in order to insert the information about the rule `R` into a data structure.
 
 ## Custom Rules
 
-For most custom rules it will be sufficient to copy an `analyze_t` definition from a similar, already included, parsing rule.
+For custom rules it should usually be sufficient to follow the lead of the rules supplied with the PEGTL and define `analyze_t` to either `pegtl::analysis::generic` or `pegtl::analysis::counted`.
+In both cases, the `rule_type` and the list of sub-rules must be supplied as template parameters.
+Class `pegtl::analysis::counted` additionally takes an integer argument `Count` with the assumption being that a count of zero indicates that everything the rule type is `OPTIONAL` while a non-zero count uses the rule type given as template parameter.
 
-Custom rules that are guaranteed to consume input when returning `true` from their `match()`-functions can use `pegtl::analysis::consumes<>` for their `analyze_t`.
-
-Custom rules that might return `true` from their `match()`-functions without consuming input can use `pegtl::analysis::optional<>` for their `analyze_t`.
-
-If the custom rule - directly or indirectly - calls `match()` on other rules, these rules must be supplied as template parameters to `pegtl::analysis::consumes<>` or similar, as is always the case in the following, third frequently-used possibility:
-
-Custom rules whose consumption depends on the consumption of a sequence of sub-rules can use `pegtl::analysis::conjunction< ... >` with the sub-rules as template parameters.
-
-For all other rules, it should first be checked whether any other rule in the PEGTL has an equal behaviour regarding the properties that are relevant to the `analyze()`-function.
-If such a rule exists, its `analyze_t` can be recycled.
-
-Otherwise the rule itself should be used for `analyze_t`, and a custom `insert_rule()`-overload must be implemented.
-In this not very frequent case, the implementations of `insert_rule()` contained in the PEGTL should be studied to understand how to proceed.
-If the rule goes beyond what is currently possible or other questions remain, please contact the authors at **pegtl (at) colin-hirsch.net**.
+When a custom rule goes beyond what can be currently expressed and all other questions, please contact the authors at **pegtl (at) colin-hirsch.net**.

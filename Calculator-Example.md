@@ -243,7 +243,7 @@ namespace calculator
 
    struct infix
    {
-      using analyze_t = infix;
+      using analyze_t = analysis::generic< analysis::rule_type::CONSUMES >;
 
       template< error_mode E,
                 template< typename ... > class Action,
@@ -288,17 +288,6 @@ namespace calculator
          return false;
       }
    };
-
-   // This overload is required for the analyze()-function; we need
-   // to tell it that our custom rule always consumes input when it
-   // succeeds so that it can be correctly taken into account when
-   // looking for cycles without progress.
-
-   template< typename Name >
-   std::string insert_rule( analysis::grammar_info & g, const infix * )
-   {
-      return g.insert< Name >( analysis::rule_type::ALWAYS_CONSUMES_WHEN_SUCCEEDS ).first->first;
-   }
 
    // A number is a non-empty sequence of digits preceeded
    // by an optional sign.

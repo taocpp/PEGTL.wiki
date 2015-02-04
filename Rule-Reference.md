@@ -1,4 +1,4 @@
-The following tables contain brief descriptions of all PEGTL rule and combinator classes.
+This page contains brief descriptions of all PEGTL rule and combinator classes.
 
 The information about how much input is consumed by the rules only applies to when the rules succeed; rules that do not succeed never consume any input.
 
@@ -9,6 +9,14 @@ These rules are not completely equivalent to the shown definition because that i
 
 - Rule equivalence is with regard to which inputs will match, but:
 - *not* with regard to which actions will be invoked while matching.
+
+## Contents
+
+* [Combinators](#combinators)
+* [Basic Rules](#basic-rules)
+* [ASCII Rules](#ascii-rules)
+* [UTF-8 Rules](#utf-8-rules)
+* [UCS-4 Rules](#ucs-4-rules)
 
 ## Combinators
 

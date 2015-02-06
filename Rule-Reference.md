@@ -350,6 +350,12 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 * Matches and consumes a string, a sequence of bytes or single-byte characters.
 * Equivalent to `seq< one< C >, one< D >, ... >`.
 
+###### `two< C >`
+
+* Succeeds when the input contains at least two bytes, and:
+* These two input bytes are both `C`.
+* Consumes two bytes when it succeeds.
+
 ###### `upper`
 
 * Matches and consumes a single ASCII upper-case alphabetic character.

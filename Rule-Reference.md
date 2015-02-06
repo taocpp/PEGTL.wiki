@@ -243,30 +243,6 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 * Matches and consumes any single byte, including all ASCII characters.
 * Equivalent to `bytes< 1 >`.
 
-###### `at_not_one< C, ... >`
-
-* Succeeds when the next input byte is **not** one of `C, ...`.
-* Does not consume input.
-* Equivalent to `at< not_one< C, ... > >`.
-
-###### `at_not_range< C, D >`
-
-* Succeeds when the next input byte is **not** in the closed range `C ... D`.
-* Does not consume input.
-* Equivalent to `at< not_range< C, D > >`.
-
-###### `at_one< C, ... >`
-
-* Succeeds when the next input byte is one of `C, ...`.
-* Does not consume input.
-* Equivalent to `at< one< C, ... > >`.
-
-###### `at_range< C, D >`
-
-* Succeeds when the next input byte is in the closed range `C ... D`.
-* Does not consume input.
-* Equivalent to `at< range< C, D > >`.
-
 ###### `blank`
 
 * Matches and consumes a single ASCII horizontal space or horizontal tabulator character.
@@ -398,22 +374,6 @@ A unicode code point is considered *valid* when it is in the range `0` to `0x10f
 * The next 1-4 bytes are the UTF-8 encoding of a valid unicode code point.
 * Consumes the 1-4 bytes when it succeeds.
 
-###### `at_not_one< C, ... >`
-
-* Equivalent to `at< not_one< C, ... > >`.
-
-###### `at_not_range< C, D >`
-
-* Equivalent to `at< not_range< C, D > >`.
-
-###### `at_one< C, ... >`
-
-* Equivalent to `at< one< C, ... > >`.
-
-###### `at_range< C, D >`
-
-* Equivalent to `at< range< C, D > >`.
-
 ###### `not_one< C, ... >`
 
 * Succeeds when the input is not empty, and:
@@ -470,22 +430,6 @@ on some other architectures unaligned accesses crash the application with a `bus
 * Succeeds when the input contains at least 4 bytes, and:
 * The 4 input bytes encode a valid unicode code point.
 * Consumes these 4 bytes when it succeeds.
-
-###### `at_not_one< C, ... >`
-
-* Equivalent to `at< not_one< C, ... > >`.
-
-###### `at_not_range< C, D >`
-
-* Equivalent to `at< not_range< C, D > >`.
-
-###### `at_one< C, ... >`
-
-* Equivalent to `at< one< C, ... > >`.
-
-###### `at_range< C, D >`
-
-* Equivalent to `at< range< C, D > >`.
 
 ###### `not_one< C, ... >`
 

@@ -49,8 +49,8 @@ enum class rule_type : char
    CONJUNCTION,  // Rule succeeds if all sub-rules succeed.
    DISJUNCTION,  // Rule can succeed if a sub-rule succeeds.
 
-   RULE_UNTIL,  // Special handling of the until rule.
-   RULE_IF_THEN_ELSE  // Special handling of the if-rules.
+   UNTIL,  // Special handling of the until rule.
+   IF  // Special handling of the if-rules.
 };
 ```
 

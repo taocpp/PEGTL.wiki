@@ -43,18 +43,29 @@ This "information" consists of a classification of the rules according to the fo
 
 enum class rule_type : char
 {
-   CONSUMES,  // Always consumes in case of success.
-   OPTIONAL,  // Can succeed without consuming.
-
-   CONJUNCTION,  // Rule succeeds if all sub-rules succeed.
-   DISJUNCTION,  // Rule can succeed if a sub-rule succeeds.
-
-   UNTIL,  // Special handling of the until rule.
-   IF  // Special handling of the if-rules.
+   ANY,
+   OPT,
+   SEQ,
+   SOR,
+   PLUS,
+   STAR,
+   UNTIL,
+   IF
 };
 ```
 
 This enum value and rule list are provided to the `analyze()`-function via an `analyze_t` type member that all rules that are part of a grammar that is to be analysed with `analyze()` need to define.
+
+The names of the enum values correspond to one of the PEGTL rule classes that has this rule type, however some rule types are used by many different classes.
+
+* `ANY` is for rules where "success implies consumption" is true; assumes bounded repetition of conjunction of sub-rules.
+* `OPT` is for rules where "success implies consumption" is false; assumes bounded repetition of conjunction of sub-rules.
+* `SEQ` is for rules where consumption on success depends on non-zero bounded repetition of the conjunction of sub-rules.
+* `SOR` is for rules where consumption on success depends on non-zero bounded repetition of the disjunction of sub-rules.
+* `PLUS` is similar to `SEQ` but for non-zero unbounded repetition of conjunction of sub-rules.
+* `STAR` is similar to `SEQ` but for optional unbounded repetition of conjunction of sub-rules.
+* `UNTIL` is for the specific handling of `until` rules.
+* `IF` is for specific handling of `if_must`/`if_must_else`/`if_then_else` rules.
 
 At the beginning of an `analyze()`-run the function `R::analyze_t::insert()` is called for all rules `R` in the grammar in order to insert the information about the rule `R` into a data structure.
 

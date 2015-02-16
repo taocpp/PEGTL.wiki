@@ -29,6 +29,7 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Succeeds if and only if `seq< R, ... >` would succeed.
 * Consumes nothing, i.e. rewinds after matching.
 * Disables all actions.
+* Allows local failure of `R, ...` even within `must<>` etc.
 
 ###### `control< C, R, ... >`
 
@@ -102,11 +103,13 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Succeeds if and only if `seq< R, ... >` would **not** succeed.
 * Consumes nothing, i.e. rewinds after matching.
 * Disables all actions.
+* Allows local failure of `R, ...` even within `must<>` etc.
 
 ###### `opt< R, ... >`
 
 * Optional `seq< R, ... >`, i.e. attempt to match `seq< R, ... >` and signal success regardless of the result.
 * Equivalent to `sor< seq< R, ... >, success >`.
+* Allows local failure of `R, ...` even within `must<>` etc.
 
 ###### `pad< R, S, T = S >`
 
@@ -166,6 +169,7 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 ###### `star< R, ... >`
 
 * Matches `seq< R, ... >` as often as possible and always succeeds.
+* Allows local failure of `R, ...` even within `must<>` etc.
 
 ###### `star_must< R, S, ... >`
 

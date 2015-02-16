@@ -161,6 +161,7 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Matches the given rules `R, ...` in the given order.
 * Succeeds and stops matching when one of the given rules succeeds.
 * Consumes whatever the first rule that succeeded consumed.
+* Allows local failure of `R, ...` even within `must<>` etc.
 
 ###### `star< R, ... >`
 

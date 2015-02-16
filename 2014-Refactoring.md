@@ -24,6 +24,9 @@ The important changes are listed below.
 - The supplied input class works together with the supplied exception throwing to support better error locations when performing nested file parsing, i.e. a `parse_error` contains a vector of parse positions.
 - Added a function to analyse a grammar for the presence of infinite loops, i.e. cycles in the rules that do not (necessarily) consume any input.
 - As actions are applied to a grammar in a non-invasive way, several common grammars were added to the PEGTL as documented in [Contrib Reference](Contrib-Reference).
+- The `list<>`-rule was replaced by a set of new list rules with different padding semantics.
+- The `at_one<>` and other rules `foo` that are merely shortcuts for `at< foo >` were removed.
+- The `if_then<>` rule was removed.
 
 Given the possible complexity of PEGs the relatively straightforward infinite loop analysis will not always give the correct result. It has however proven useful in finding issues with grammars converted from other, more descriptive (rather than imperative) forms where such infinite loops are not an issue.
 

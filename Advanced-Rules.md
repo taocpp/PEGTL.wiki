@@ -86,7 +86,8 @@ struct complex_rule
    // Optional; explained in the section on Grammar Analysis:
    using analyze_t = ...;
 
-   template< pegtl::error_mode E,
+   template< pegtl::apply_mode A,
+             pegtl::error_mode E,
              template< typename ... > class Action,
              template< typename ... > class Control,
              typename ... States >
@@ -155,7 +156,8 @@ The custom rule itself
 ```c++
    struct long_literal_mark
    {
-      template< pegtl::error_mode E,
+      template< pegtl::apply_mode A,
+                pegtl::error_mode E,
                 template< typename ... > class Action,
                 template< typename ... > class Control >
       static bool match( pegtl::input & in,

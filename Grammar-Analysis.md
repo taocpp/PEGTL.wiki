@@ -2,6 +2,8 @@ The PEGTL contains an `analyze()`-function that checks a grammar for rules that 
 
 Unfortunately, given the expressive power of PEGs and the possibility of arbitrary custom combinator rules, it is impossible to detect *all* kinds of infinite loops.
 
+It does however catch most cases of left-recursion that are typical for grammars converted from CFGs or other formalisms that gracefully handle left-recursion.
+
 ## Rule Analysis
 
 In order to run an analysis on a grammar it is necessary to explicitly include `pegtl/analyze.hh`.

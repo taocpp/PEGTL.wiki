@@ -31,10 +31,23 @@ struct normal
    {
       PEGTL_THROW_PARSE_ERROR( Rule, in );
    }
+
+   template< apply_mode A,
+             error_mode E,
+             template< typename ... > class Action,
+             template< typename ... > class Control,
+             typename Input,
+             typename ... States >
+   static bool match( Input & in, States && ... st )
+   {
+      return internal::rule_match_one< Rule, A, E, Action, Control >( in, st ... );
+   }
 };
 ```
 
 All control functions are called with the current input and all additional state arguments.
+
+## Debug Functions
 
 Before attempting to match a rule `R`, the PEGTL calls `C< R >::start()` where `C` is the current control class template.
 
@@ -98,6 +111,14 @@ struct tracer
    }
 };
 ```
+
+## Advanced Control
+
+The control template's `match()`-function is the first or outside-most function that is called in the flow that eventually leads to calling a rule's `match()`-function.
+
+The normal implementation simply forwards all template parameters and function arguments unchanged.
+
+For advanced use cases it is however possible to create a custom control class with a custom `match()`-function that can change "everything" before forwarding as needed.
 
 ## Changing Control
 

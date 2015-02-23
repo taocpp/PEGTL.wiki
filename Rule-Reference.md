@@ -24,33 +24,33 @@ These rules are in namespace `::pegtl`.
 
 Combinators (or combinator rules) are rules that combine (other) rules into new ones.
 
-###### `at< R, ... >`
+###### `at< R... >`
 
-* Succeeds if and only if `seq< R, ... >` would succeed.
+* Succeeds if and only if `seq< R... >` would succeed.
 * Consumes nothing, i.e. rewinds after matching.
 * Disables all actions.
-* Allows local failure of `R, ...` even within `must<>` etc.
+* Allows local failure of `R...` even within `must<>` etc.
 
-###### `control< C, R, ... >`
+###### `control< C, R... >`
 
-* Equivalent to `seq< R, ... >`, but:
+* Equivalent to `seq< R... >`, but:
 * Uses the given control class template `C` for raising errors and debug hooks.
 
-###### `disable< R, ... >`
+###### `disable< R... >`
 
-* Equivalent to `seq< R, ... >`, but:
+* Equivalent to `seq< R... >`, but:
 * Disables all actions.
 
-###### `enable< A, R, ... >`
+###### `enable< A, R... >`
 
-* Equivalent to `seq< R, ... >`, but:
+* Equivalent to `seq< R... >`, but:
 * Uses the given action class template `A` for actions.
 
-###### `if_must< R, S, ... >`
+###### `if_must< R, S... >`
 
-* Attempts to match `R` and depending on the result proceeds with either `must< S, ... >` or `failure`.
-* Equivalent to `seq< R, must< S, ... > >`.
-* Equivalent to `if_then_else< R, must< S, ... >, failure >`.
+* Attempts to match `R` and depending on the result proceeds with either `must< S... >` or `failure`.
+* Equivalent to `seq< R, must< S... > >`.
+* Equivalent to `if_then_else< R, must< S... >, failure >`.
 
 ###### `if_must_else< R, S, T >`
 
@@ -93,23 +93,23 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Matches a non-empty list of `R` separated by `S` with optional trailing `S` and padding `P` inside the list.
 * Equivalent to `seq< list< R, S, P >, opt< star< P >, S > >`.
 
-###### `must< R, ... >`
+###### `must< R... >`
 
-* Equivalent to `seq< R, ... >`, but:
+* Equivalent to `seq< R... >`, but:
 * Converts local failure into global failure.
 
-###### `not_at< R, ... >`
+###### `not_at< R... >`
 
-* Succeeds if and only if `seq< R, ... >` would **not** succeed.
+* Succeeds if and only if `seq< R... >` would **not** succeed.
 * Consumes nothing, i.e. rewinds after matching.
 * Disables all actions.
-* Allows local failure of `R, ...` even within `must<>` etc.
+* Allows local failure of `R...` even within `must<>` etc.
 
-###### `opt< R, ... >`
+###### `opt< R... >`
 
-* Optional `seq< R, ... >`, i.e. attempt to match `seq< R, ... >` and signal success regardless of the result.
-* Equivalent to `sor< seq< R, ... >, success >`.
-* Allows local failure of `R, ...` even within `must<>` etc.
+* Optional `seq< R... >`, i.e. attempt to match `seq< R... >` and signal success regardless of the result.
+* Equivalent to `sor< seq< R... >, success >`.
+* Allows local failure of `R...` even within `must<>` etc.
 
 ###### `pad< R, S, T = S >`
 
@@ -125,65 +125,70 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 
 * Matches `seq< R, ... >` as often as possible and succeeds if it matches at least once.
 * Equivalent to `rep_min< 1, R, ... >`.
+* Requires at least one rule `R`.
 
-###### `rep< Num, R, ... >`
+###### `rep< Num, R... >`
 
-* Matches `seq< R, ... >` for `Num` times without checking for further matches.
-* Equivalent to `seq< seq< R, ... >, ..., seq< R, ... > >` where `seq< R, ... >` is repeated `Num` times.
+* Matches `seq< R... >` for `Num` times without checking for further matches.
+* Equivalent to `seq< seq< R... >, ..., seq< R... > >` where `seq< R... >` is repeated `Num` times.
 
-###### `rep_max< Max, R, ... >`
+###### `rep_max< Max, R... >`
 
-* Matches `seq< R, ... >` for at most `Max` times and verifies that it doesn't match more often.
-* Equivalent to `rep_min_max< 0, Max, R, ... >`.
+* Matches `seq< R... >` for at most `Max` times and verifies that it doesn't match more often.
+* Equivalent to `rep_min_max< 0, Max, R... >`.
 
 ###### `rep_min< Min, R, ... >`
 
 * Matches `seq< R, ... >` as often as possible and succeeds if it matches at least `Min` times.
 * Equivalent to `seq< rep< Min, R, ... >, star< R, ... > >`.
+* Requires at least one rule `R`.
 
-###### `rep_min_max< Min, Max, R, ... >`
+###### `rep_min_max< Min, Max, R... >`
 
-* Matches `seq< R, ... >` for `Min` to `Max` times and verifies that it doesn't match more often.
-* Equivalent to `seq< rep< Min, R, ... >, rep_opt< Max - Min, R, ... >, not_at< R, ... > >`.
+* Matches `seq< R... >` for `Min` to `Max` times and verifies that it doesn't match more often.
+* Equivalent to `seq< rep< Min, R... >, rep_opt< Max - Min, R... >, not_at< R... > >`.
 
-###### `rep_opt< Num, R, ... >`
+###### `rep_opt< Num, R... >`
 
-* Matches `seq< R, ... >` for zero to `Num` times without check for further matches.
-* Equivalent to `rep< Num, opt< R, ... > >`.
+* Matches `seq< R... >` for zero to `Num` times without check for further matches.
+* Equivalent to `rep< Num, opt< R... > >`.
 
-###### `seq< R, ... >`
+###### `seq< R... >`
 
 * Sequence or *conjunction* of rules.
-* Matches the given rules `R, ...` in the given order.
+* Matches the given rules `R...` in the given order.
 * Fails and stops matching when one of the given rules fails.
-* Consumes everything that the rules `R, ...` consumed.
+* Consumes everything that the rules `R...` consumed.
+* Succeeds if no rule is given.
 
-###### `sor< R, ... >`
+###### `sor< R... >`
 
 * Choice or *disjunction* of rules.
-* Matches the given rules `R, ...` in the given order.
+* Matches the given rules `R...` in the given order.
 * Succeeds and stops matching when one of the given rules succeeds.
 * Consumes whatever the first rule that succeeded consumed.
-* Allows local failure of `R, ...` even within `must<>` etc.
+* Allows local failure of `R...` even within `must<>` etc.
+* Fails if no rule is given.
 
 ###### `star< R, ... >`
 
 * Matches `seq< R, ... >` as often as possible and always succeeds.
 * Allows local failure of `R, ...` even within `must<>` etc.
+* Requires at least one rule `R`.
 
-###### `star_must< R, S, ... >`
+###### `star_must< R, S... >`
 
-* Equivalent to `star< if_must< R, S, ... > >`.
+* Equivalent to `star< if_must< R, S... > >`.
 
-###### `try_catch< R, ... >`
+###### `try_catch< R... >`
 
-* Equivalent to `seq< R, ... >`, but:
+* Equivalent to `seq< R... >`, but:
 * Converts global failure (exception) into local failure (return value `false`).
 * Catches exceptions of type `pegtl::parse_error`.
 
-###### `try_catch_type< E, R, ... >`
+###### `try_catch_type< E, R... >`
 
-* Equivalent to `seq< R, ... >`, but:
+* Equivalent to `seq< R... >`, but:
 * Converts global failure (exception) into local failure (return value `false`).
 * Catches exceptions of type `E`.
 
@@ -192,10 +197,10 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Consumes all input until `R` matches.
 * Equivalent to `until< R, any >`.
 
-###### `until< R, S, ... >`
+###### `until< R, S... >`
 
-* Matches `seq< S, ... >` as long as `at< R >` does not match and succeeds when `R` matches.
-* Equivalent to `seq< star< not_at< R >, not_at< eof >, S, ... >, R >`.
+* Matches `seq< S... >` as long as `at< R >` does not match and succeeds when `R` matches.
+* Equivalent to `seq< star< not_at< R >, not_at< eof >, S... >, R >`.
 
 ## Basic Rules
 

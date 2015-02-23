@@ -80,7 +80,7 @@ Simple `cat` replacement to test the included `fread(3)`-based file reader.
 
 ###### `examples/s_expression.cc`
 
-Grammar for a toy-version of S-expressions, the ones with the many brackets.
+Grammar for a toy-version of S-expressions that shows how to include other files during a parsing run.
 
 ###### `examples/unescape.cc`
 

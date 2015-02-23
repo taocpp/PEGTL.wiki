@@ -29,7 +29,7 @@ struct normal
    template< typename Input, typename ... States >
    static void raise( const Input & in, States && ... )
    {
-      PEGTL_THROW_PARSE_ERROR( Rule, in );
+      throw parse_error( "parse error matching " + internal::demangle< Rule >(), in );
    }
 
    template< apply_mode A,

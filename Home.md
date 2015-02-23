@@ -16,6 +16,8 @@ Documentation
   * [UCS-4 Rules](Rule-Reference#ucs-4-rules)
 * [Parser Reference](Parser-Reference)
 * [Contrib Reference](Contrib-Reference)
+  * [Contrib](Contrib-Reference#contrib)
+  * [Examples](Contrib-Reference#examples)
 * [Control Hooks](Control-Hooks)
 * [Advanced Rules](Advanced-Rules)
 * [Grammar Analysis](Grammar-Analysis)

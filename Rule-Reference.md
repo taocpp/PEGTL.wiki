@@ -64,7 +64,7 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 ###### `list< R, S >`
 
 * Matches a non-empty list of `R` separated by `S`.
-* Equivalent to `seq< R, star< S , R > >`.
+* Equivalent to `seq< R, star< S, R > >`.
 
 ###### `list< R, S, P >`
 

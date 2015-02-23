@@ -1,6 +1,6 @@
 ## 2014 Refactoring
 
-In 2014 the 0.x versions of the PEGTL were significantly refactored.
+In 2014 (and well into 2015) the 0.x versions of the PEGTL were significantly refactored.
 The important changes are listed below.
 
 - Deprecated old site on Google code and published new version on GitHub.
@@ -27,6 +27,8 @@ The important changes are listed below.
 - The `list<>`-rule was replaced by a set of new list rules with different padding semantics.
 - The `at_one<>` and other rules `foo` that are merely shortcuts for `at< foo >` were removed.
 - The `if_then<>` rule was removed.
+- The `error_mode` flag was removed.
+- The semantics of the `must<>` rules was changed to convert local failure to global failure only for the immediate sub-rules of the `must<>` rules.
 
 Given the possible complexity of PEGs the relatively straightforward infinite loop analysis will not always give the correct result. It has however proven useful in finding issues with grammars converted from other, more descriptive (rather than imperative) forms where such infinite loops are not an issue.
 

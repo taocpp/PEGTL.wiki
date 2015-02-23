@@ -246,7 +246,6 @@ namespace calculator
       using analyze_t = analysis::generic< analysis::rule_type::CONSUMES >;
 
       template< apply_mode A,
-                error_mode E,
                 template< typename ... > class Action,
                 template< typename ... > class Control,
                 typename Input >

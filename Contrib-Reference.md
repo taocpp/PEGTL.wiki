@@ -1,12 +1,91 @@
-The following grammars are included with the PEGTL.
+The PEGTL includes several parts that go beyond the core library functionality.
 
-Grammar                                       | Description                                                                                     | Status
-----------------------------------------------| ------------------------------------------------------------------------------------------------| --------------------------------
-`pegtl/contrib/abnf.hh`                       | Core ABNF rules according to RFC 5234.                                                          | Stable
-`pegtl/contrib/http.hh`                       | HTTP 1.1 grammar according to RFC 7230.                                                         | Experimental
-`pegtl/contrib/json.hh`                       | JSON grammar according to RFC 7159 (for UTF-8 encoded JSON only).                               | Stable
-`pegtl/contrib/uri.hh`                        | URI grammar according to RFC 3986.                                                              | Experimental
+They are included both for convenience and to show how certain things can be done with the PEGTL.
 
-Feedback regarding these grammars is highly welcome, in particular whether there are grammar sub-rules that need to be defined as separate classes in order to provide additional anchor rules to which actions can be attached.
+## Notice
 
-Similarly, if you have written a grammar with the PEGTL that might be generally useful, you are highly welcome to contribute it for inclusion in future versions. Please contact us at **pegtl (at) colin-hirsch.net**.
+All feedback is highly welcome, in particular whether more sub-rules to serve as attachment points for actions are required.
+
+Similarly, if you have written a grammar with the PEGTL that might be generally useful, you are welcome to contribute it for inclusion in future versions.
+
+For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
+
+## Contents
+
+* [Contrib](#contrib)
+* [Examples](#examples)
+
+## Contrib
+
+###### `pegtl/contrib/abnf.hh`
+
+* Core ABNF rules according to RFC 5234.
+* Ready for production use.
+
+###### `pegtl/contrib/http.hh`
+
+* HTTP 1.1 grammar according to RFC 7230.
+* This is still experimental.
+
+###### `pegtl/contrib/json.hh`
+
+* JSON grammar according to RFC 7159 (for UTF-8 encoded JSON only).
+* Ready for production use.
+
+###### `pegtl/contrib/unescape.hh`
+
+This file does not contain a grammar, but rather:
+
+* Utility functions frequently needed to unescape escape-sequences.
+* Action classes that perform unescaping of escape-sequences.
+
+###### `pegtl/contrib/uri.hh`
+
+* URI grammar according to RFC 3986.
+* This is still experimental.
+
+## Examples
+
+###### `examples/calculator.cc`
+
+A simple calculator with many operators that shows how to use actions with a grammar that directly perform a calculation with correct operator precedence.
+
+###### `examples/dynamic_match.cc`
+
+Shows how to use a custom parsing rule to match strings that were previously matched by other grammar rules, i.e. how to match dynamic strings.
+
+###### `examples/expression.cc`
+
+Similar to calculator but builds a kind of AST that respects operator precedence rather than directly calculating the result.
+
+###### `examples/hello_world.cc`
+
+Minimal parser-style "hello world" example.
+
+###### `examples/json_parse.cc`
+
+Shows how to attach custom error messages to a grammar, in this case the `pegtl/contrib/json.hh` grammar.
+
+###### `examples/mmap_test.cc`
+
+Simple `cat` replacement to test the included `mmap(2)`-based file reader on platforms that support it.
+
+###### `examples/modulus_match.cc`
+
+Shows how to implement a simple custom parsing rule with the simplified calling convention.
+
+###### `examples/read_test.cc`
+
+Simple `cat` replacement to test the included `fread(3)`-based file reader.
+
+###### `examples/s_expression.cc`
+
+Grammar for a toy-version of S-expressions, the ones with the many brackets.
+
+###### `examples/unescape.cc`
+
+Uses the building blocks from `pegtl/contrib/unescape.hh` to show how to actually unescape a string literal with various typical escape sequences.
+
+###### `examples/uri_trace.cc`
+
+Shows how to use the included tracer control, here together with the URI grammar from `pegtl/contrib/uri.hh`.

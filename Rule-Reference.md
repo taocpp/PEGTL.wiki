@@ -24,6 +24,12 @@ These rules are in namespace `::pegtl`.
 
 Combinators (or combinator rules) are rules that combine (other) rules into new ones.
 
+###### `action< A, R... >`
+
+* Equivalent to `seq< R... >`, but:
+* Uses the given action class template `A` for actions.
+* Actions can still be disabled explicitly (via `disable`) or implicitly (via `at` or `not_at`).
+
 ###### `at< R... >`
 
 * Succeeds if and only if `seq< R... >` would succeed.
@@ -41,10 +47,10 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Equivalent to `seq< R... >`, but:
 * Disables all actions.
 
-###### `enable< A, R... >`
+###### `enable< R... >`
 
 * Equivalent to `seq< R... >`, but:
-* Uses the given action class template `A` for actions.
+* Enables all actions (if any).
 
 ###### `if_must< R, S... >`
 

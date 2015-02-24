@@ -8,6 +8,13 @@ All parser functions and classes make use of the following template parameters a
 
 The `Rule` class *has* to be provided in order to have something to match against while parsing, some `Action<>` *usually* has to be provided (to actually *do* something while parsing, rather than only checking adherence of the input data to the grammar), whereas for the `Control` class, at least initially, the provided default will often be sufficient.
 
+## Contents
+
+  * [Input and Errors](#input-and-errors)
+  * [Parser Functions](#parser-functions)
+  * [Tracer Functions](#tracer-functions)
+  * [Parser Classes](#parser-classes)
+
 ## Input and Errors
 
 During a parsing run, the PEGTL uses the `pegtl::input` class to reference, and pass around references to, (portions of) the input data.

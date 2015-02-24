@@ -14,6 +14,7 @@ Documentation
   * [ASCII Rules](Rule-Reference#ascii-rules)
   * [UTF-8 Rules](Rule-Reference#utf-8-rules)
   * [UCS-4 Rules](Rule-Reference#ucs-4-rules)
+  * [Full Index](Rule-Reference#full-index)
 * [Parser Reference](Parser-Reference)
   * [Input and Errors](Parser-Reference#input-and-errors)
   * [Parser Functions](Parser-Reference#parser-functions)

@@ -1,14 +1,19 @@
 This page contains brief descriptions of all PEGTL rule and combinator classes.
 
-The information about how much input is consumed by the rules only applies to when the rules succeed; rules that do not succeed never consume any input.
+The information about how much input is consumed by the rules only applies to
+when the rules succeed; rules that do not succeed never consume any input.
 
 ## Equivalence
 
 Some rule classes are said to be *equivalent* to a combination of other rules.
-These rules are not completely equivalent to the shown definition because that is not how they are implemented, therefore:
+These rules are not completely equivalent to the shown definition because that
+is not how they are implemented, therefore:
 
 - Rule equivalence is with regard to which inputs will match, but:
 - *not* with regard to which actions will be invoked while matching.
+
+However, rule equivalence does show exactly where the `must<>` rule is inserted
+and therefore which rule will be used to call the control class' raise-method.
 
 ## Contents
 

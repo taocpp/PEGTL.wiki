@@ -29,6 +29,7 @@ The important changes are listed below.
 - The `if_then<>` rule was removed.
 - The `error_mode` flag was removed.
 - The semantics of the `must<>` rules was changed to convert local failure to global failure only for the immediate sub-rules of the `must<>` rules.
+- The `parse` methods no longer implicitly generate a global failure, they can return a local failure as a boolean value. If a global failure is required, `must<>` has to be added to the top-level grammar rule explicitly.
 
 Given the possible complexity of PEGs the relatively straightforward infinite loop analysis will not always give the correct result. It has however proven useful in finding issues with grammars converted from other, more descriptive (rather than imperative) forms where such infinite loops are not an issue.
 

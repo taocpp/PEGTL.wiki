@@ -6,7 +6,7 @@ All parser functions and classes make use of the following template parameters a
 - `Control<>` is the class template that [controls debugging and throwing of exceptions](Control-Hooks).
 - `States` are [the additional arguments that are forwarded to all actions](Actions-and-States) and [control hooks](Control-Hooks).
 
-The `Rule` class *has* to be provided in order to have something to match against while parsing, some `Action<>` *usually* has to be provided (to actually *do* something while parsing, rather than only checking adherence of the input data to the grammar), whereas for the `Control` class, at least initially, the provided default will often be sufficient.
+The `Rule` class *has* to be provided in order to have something to match against while parsing, some `Action<>` *usually* has to be provided (to actually *do* something while parsing, rather than only checking adherence of the input data to the grammar), whereas for `Control<>`, at least initially, the provided default will often be sufficient.
 
 ## Contents
 
@@ -25,7 +25,7 @@ When dealing with or implementing *any* function that is called with an instance
 2. the parser functions do *not* copy the data they parse, therefore
 3. it depends on the caller of the top-most function whether and for how long the data used during a parsing run is valid afterwards.
 
-This hold true for `parse()`-functions, rules (`match()`-functions), actions (`apply()`-functions) and all [control-hooks](Control-Hooks).
+This holds true for `parse()`-functions, rules (`match()`-functions), actions (`apply()`-functions) and all [control-hooks](Control-Hooks).
 
 The two places that most frequently need to store and/or reference portions of the input beyond the parsing run are actions and errors.
 
@@ -64,9 +64,10 @@ The first parser function takes an already initialised `input` instance and pars
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
+          typename Input,
           typename ... States >
-void parse( input & in,
-            States && ... st );
+bool parse_input( Input & in,
+                  States && ... st );
 ```
 
 **All** of the following functions that parse a memory block only keep a pointer and do **not** copy the data!
@@ -80,7 +81,7 @@ template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
           typename ... States >
-void parse( const char * data,
+bool parse( const char * data,
             const char * dend,
             const char * source,
             States && ... st );
@@ -89,7 +90,7 @@ template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
           typename ... States >
-void parse( const char * data,
+bool parse( const char * data,
             const std::size_t size,
             const char * source,
             States && ... st );
@@ -98,7 +99,7 @@ template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
           typename ... States >
-void parse( const std::string & data,
+bool parse( const std::string & data,
             const std::string & source,
             States && ... st );
 
@@ -106,7 +107,7 @@ template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
           typename ... States >
-void parse( const int argn,
+bool parse( const int argn,
             char ** argv,
             States && ... st );
 ```
@@ -117,34 +118,34 @@ The `nest` argument is only required to generate error messages that take into a
 For example when parsing a file A that includes a file B, any error messages and error positions in the `parse_error` class should indicate both the position in B where the actual error occurred as well as the position in A where file B was included and parsed.
 
 ```c++
-template< typename Input,
-          typename Rule,
+template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
+          typename Input,
           typename ... States >
-void parse_nested( const Input & nest,
+bool parse_nested( const Input & nest,
                    const char * data,
                    const char * dend,
                    const char * source,
                    States && ... st );
 
-template< typename Input,
-          typename Rule,
+template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
+          typename Input,
           typename ... States >
-void parse_nested( const Input & nest,
+bool parse_nested( const Input & nest,
                    const char * data,
                    const std::size_t size,
                    const char * source,
                    States && ... st );
 
-template< typename Input,
-          typename Rule,
+template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
+          typename Input,
           typename ... States >
-void parse_nested( const Input & nest,
+bool parse_nested( const Input & nest,
                    const std::string & data,
                    const std::string & source,
                    States && ... st );
@@ -198,7 +199,7 @@ public:
              template< typename ... > class Action = nothing,
              template< typename ... > class Control = normal,
              typename ... States >
-   void parse( States && ... st );
+   bool parse( States && ... st );
 };
 ```
 
@@ -223,6 +224,6 @@ public:
              template< typename ... > class Action = nothing,
              template< typename ... > class Control = normal,
              typename ... States >
-   void parse( States && ... st );
+   bool parse( States && ... st );
 };
 ```

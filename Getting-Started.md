@@ -13,10 +13,14 @@ on
 * Mac OS X
 * Windows
 
-It requires the `--std=c++11` compiler switch and is compatible with all newer versions of GCC and reasonably recent versions of Clang.
-It might also work with other compilers with good C++11 support on any sufficiently compatible platform.
+It requires the `--std=c++11` compiler switch and is compatible with all
+newer versions of GCC and reasonably recent versions of Clang. It might
+also work with other compilers with good C++11 support on any sufficiently
+compatible platform.
 
-The PEGTL is written with an emphasis on clean code and is compatible with the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches, which are also used by the included `Makefile` by default.
+The PEGTL is written with an emphasis on clean code and is compatible with
+the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches, which
+are also used by the included `Makefile` by default.
 
 ## Compilation
 
@@ -29,15 +33,20 @@ In terms of installation for use in other projects, the following steps are requ
   - to some appropriate directory within your project.
 
 - A compatible compiler with appropriate compiler switches must be used.
-- The compiler search-path for include files must include (no pun intended) the directory that contains the `pegtl/` directory and `pegtl.hh` header.
+- The compiler search-path for include files must include (no pun intended)
+  the directory that contains the `pegtl/` directory and `pegtl.hh` header.
 
-The `Makefile` and `.cc`-files included in the PEGTL distribution archive serve as practical examples on how to develop grammars and applications with the PEGTL.
-Invoking `make` in the main PEGTL directory builds all included example programs and builds and runs all unit tests.
+The `Makefile` and `.cc`-files included in the PEGTL distribution archive serve
+as practical examples on how to develop grammars and applications with the PEGTL.
+Invoking `make` in the main PEGTL directory builds all included example programs
+and builds and runs all unit tests.
 
 ## Limitations
 
-The `Makefile` is as simple as possible, but should manage to build the examples and unit tests on Linux with GCC and on Mac OS X with Clang (as supplied by Apple).
-When running into problems using other combinations, please consult the `Makefile` for customising the build process.
+The `Makefile` is as simple as possible, but should manage to build the examples
+and unit tests on Linux with GCC and on Mac OS X with Clang (as supplied by Apple).
+When running into problems using other combinations, please consult the `Makefile`
+for customising the build process.
 
 The following limitations exist when **not** compiling with GCC or Clang.
 
@@ -63,14 +72,14 @@ namespace hello
 {
    struct prefix : pegtl::string< 'H', 'e', 'l', 'l', 'o', ',', ' ' > {};
    struct name : pegtl::plus< pegtl::alpha > {};
-   struct grammar : pegtl::seq< prefix,
-                                name,
-                                pegtl::one< '!' >,
-                                pegtl::eof > {};
+   struct grammar : pegtl::must< prefix,
+                                 name,
+                                 pegtl::one< '!' >,
+                                 pegtl::eof > {};
 
    template< typename Rule >
    struct action
-      : pegtl::nothing< Rule > {};
+         : pegtl::nothing< Rule > {};
 
    template<> struct action< name >
    {
@@ -94,9 +103,8 @@ int main( int argc, char * argv[] )
 }
 ```
 
-Assuming you are in the main directory of the PEGTL,
-the above source can be found in the `examples/` directory.
-Compile the program with something like
+Assuming you are in the main directory of the PEGTL, the above source can be
+found in the `examples/` directory. Compile the program with something like
 
 ```sh
 $ g++ --std=c++11 -I. examples/hello_world.cc -o hello_world
@@ -111,8 +119,9 @@ $ ./hello_world 'Hello, Colin!'
 Good bye, Colin!
 $ ./hello_world 'Hallo, Paula!'
 terminate called after throwing an instance of 'pegtl::parse_error'
-  what():  pegtl: parse error matching rule hello::prefix reading 'argv[ 1 ]' number 1 offset 0
+  what():  argv:1:0: parse error matching hello::prefix
 Aborted (core dumped)
 ```
 
-Frequently an application will include a top-level `try-catch` block to handle the exception.
+Frequently an application will include a top-level `try-catch` block to handle
+the exception.

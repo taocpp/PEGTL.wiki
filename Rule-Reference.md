@@ -209,10 +209,10 @@ Combinators (or combinator rules) are rules that combine (other) rules into new 
 * Consumes all input until `R` matches.
 * Equivalent to `until< R, any >`.
 
-###### `until< R, S... >`
+###### `until< R, S, ... >`
 
-* Matches `seq< S... >` as long as `at< R >` does not match and succeeds when `R` matches.
-* Equivalent to `seq< star< not_at< R >, not_at< eof >, S... >, R >`.
+* Matches `seq< S, ... >` as long as `at< R >` does not match and succeeds when `R` matches.
+* Equivalent to `seq< star< not_at< R >, not_at< eof >, S, ... >, R >`.
 
 ## Basic Rules
 
@@ -572,6 +572,6 @@ on some other architectures unaligned accesses crash the application with a `bus
 * [`try_catch_type< E, R... >`](#try_catch_type-e-r-) <sup>[(combinators)](#combinators)</sup>
 * [`two< C >`](#two-c-) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`until< R >`](#until-r-) <sup>[(combinators)](#combinators)</sup>
-* [`until< R, S... >`](#until-r-s-) <sup>[(combinators)](#combinators)</sup>
+* [`until< R, S, ... >`](#until-r-s-) <sup>[(combinators)](#combinators)</sup>
 * [`upper`](#upper) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`xdigit`](#xdigit) <sup>[(ascii rules)](#ascii-rules)</sup>

@@ -588,6 +588,7 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`pad_opt< R, P >`](#pad_opt-r-p-) <sup>[(convenience)](#convenience)</sup>
 * [`plus< R, ... >`](#plus-r--) <sup>[(combinators)](#combinators)</sup>
 * [`print`](#print) <sup>[(ascii rules)](#ascii-rules)</sup>
+* [`raise< T >`](#raise-t-) <sup>[(atomic rules)](#atomic-rules)</sup>
 * [`range< C, D >`](#range-c-d-) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`range< C, D >`](#range-c-d--2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`range< C, D >`](#range-c-d--1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>

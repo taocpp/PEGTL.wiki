@@ -4,7 +4,7 @@ The PEGTL makes extensive use of some C++11 features.
 It was tested out-of-the-box with:
 
 * GCC 4.8
-* Clang 3.5
+* Clang 3.4
 * Visual Studio 2015
 
 on

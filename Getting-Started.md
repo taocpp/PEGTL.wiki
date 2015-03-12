@@ -1,59 +1,3 @@
-## Prerequisites
-
-The PEGTL makes extensive use of some C++11 features.
-It was tested out-of-the-box with:
-
-* GCC 4.8
-* Clang 3.4
-* Visual Studio 2015
-
-on
-
-* Linux
-* Mac OS X
-* Windows
-
-It requires the `--std=c++11` compiler switch and is compatible with all
-newer versions of GCC and reasonably recent versions of Clang. It might
-also work with other compilers with good C++11 support on any sufficiently
-compatible platform.
-
-The PEGTL is written with an emphasis on clean code and is compatible with
-the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches, which
-are also used by the included `Makefile` by default.
-
-## Compilation
-
-Since the PEGTL is a header-only library, _it doesn't itself need to be compiled_.
-In terms of installation for use in other projects, the following steps are required.
-
-- The `pegtl/` directory and `pegtl.hh` header should be copied somewhere, e.g.
-
-  - to `/usr/local/include/` in order to use it system-wide, or
-  - to some appropriate directory within your project.
-
-- A compatible compiler with appropriate compiler switches must be used.
-- The compiler search-path for include files must include (no pun intended)
-  the directory that contains the `pegtl/` directory and `pegtl.hh` header.
-
-The `Makefile` and `.cc`-files included in the PEGTL distribution archive serve
-as practical examples on how to develop grammars and applications with the PEGTL.
-Invoking `make` in the main PEGTL directory builds all included example programs
-and builds and runs all unit tests.
-
-## Limitations
-
-The `Makefile` is as simple as possible, but should manage to build the examples
-and unit tests on Linux with GCC and on Mac OS X with Clang (as supplied by Apple).
-When running into problems using other combinations, please consult the `Makefile`
-for customising the build process.
-
-The following limitations exist when **not** compiling with GCC or Clang.
-
-- The demangling of class names for error messages is not performed (the mangled name is used instead).
-
-- The `::mmap(2)`-based file reader is not included (but the `std::fread(3)`-based reader is).
-
 ## Hello, world!
 
 Since the PEGTL is a parser library, here is an "inverse hello world" example that parses,
@@ -125,3 +69,59 @@ Aborted (core dumped)
 
 Frequently an application will include a top-level `try-catch` block to handle
 the exception.
+
+## Requirements
+
+The PEGTL makes use of several C++11 features.
+It was tested out-of-the-box with:
+
+* GCC 4.8
+* Clang 3.4
+* Visual Studio 2015
+
+on
+
+* Linux
+* Mac OS X
+* Windows
+
+It requires the `--std=c++11` compiler switch and is compatible with all
+newer versions of GCC and reasonably recent versions of Clang. It might
+also work with other compilers with good C++11 support on any sufficiently
+compatible platform.
+
+The PEGTL is written with an emphasis on clean code and is compatible with
+the `-pedantic`, `-Wall`, `-Wextra` and `-Werror` compiler switches, which
+are also used by the included `Makefile` by default.
+
+## Compilation
+
+Since the PEGTL is a header-only library, _it doesn't itself need to be compiled_.
+In terms of installation for use in other projects, the following steps are required.
+
+- The `pegtl/` directory and `pegtl.hh` header should be copied somewhere, e.g.
+
+  - to `/usr/local/include/` in order to use it system-wide, or
+  - to some appropriate directory within your project.
+
+- A compatible compiler with appropriate compiler switches must be used.
+- The compiler search-path for include files must include (no pun intended)
+  the directory that contains the `pegtl/` directory and `pegtl.hh` header.
+
+The `Makefile` and `.cc`-files included in the PEGTL distribution archive serve
+as practical examples on how to develop grammars and applications with the PEGTL.
+Invoking `make` in the main PEGTL directory builds all included example programs
+and builds and runs all unit tests.
+
+## Limitations
+
+The `Makefile` is as simple as possible, but should manage to build the examples
+and unit tests on Linux with GCC and on Mac OS X with Clang (as supplied by Apple).
+When running into problems using other combinations, please consult the `Makefile`
+for customising the build process.
+
+The following limitations exist when **not** compiling with GCC or Clang.
+
+- The demangling of class names for error messages is not performed (the mangled name is used instead).
+
+- The `::mmap(2)`-based file reader is not included (but the `std::fread(3)`-based reader is).

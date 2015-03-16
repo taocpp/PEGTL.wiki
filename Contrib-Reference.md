@@ -74,7 +74,19 @@ Minimal parser-style "hello world" example.
 
 ###### `examples/json_parse.cc`
 
-Shows how to attach custom error messages to a grammar, in this case the `pegtl/contrib/json.hh` grammar.
+Shows how to use the custom error messages defined in `json_errors.hh` with the `pegtl/contrib/json.hh` grammar to parse command line arguments as JSON data.
+
+###### `examples/json_build_one.cc`
+
+Extends on `json_parse.cc` by parsing JSON files into generic JSON data structures using the "[switching-style](Switching-Style)" of managing the actions and states.
+
+###### `examples/json_build_two.cc`
+
+Extends on `json_parse.cc` by parsing JSON files into generic JSON data structures using a single monolithic state and action for the entire parsing run.
+
+###### `examples/lua53_parse.cc`
+
+Parses all files passed on the command line with a slightly experimental grammar that should correspond to the Lua 5.3 lexer and parser.
 
 ###### `examples/mmap_test.cc`
 

@@ -3,9 +3,8 @@ Welcome to the PEGTL Wiki!
 Documentation
 =============
 
-* [Home and Readme](https://github.com/ColinH/PEGTL)
+* [Introduction](https://github.com/ColinH/PEGTL)
 * [Getting Started](Getting-Started)
-* [Calculator Example](Calculator-Example)
 * [Rules and Grammars](Rules-and-Grammars)
 * [Actions and States](Actions-and-States)
 * [Rule Reference](Rule-Reference)
@@ -27,5 +26,7 @@ Documentation
   * [Examples](Contrib-Reference#examples)
 * [Control Hooks](Control-Hooks)
 * [Advanced Rules](Advanced-Rules)
+* [Switching Style](Switching-Style)
 * [Grammar Analysis](Grammar-Analysis)
+* [Calculator Example](Calculator-Example)
 * [2014 Refactoring](2014-Refactoring)

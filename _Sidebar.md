@@ -1,8 +1,8 @@
 ## Contents
 
-[Home and Readme](https://github.com/ColinH/PEGTL)<br>
+[Introduction](https://github.com/ColinH/PEGTL)<br>
+[Documentation](Home)<br>
 [Getting Started](Getting-Started)<br>
-[Calculator Example](Calculator-Example)<br>
 [Rules and Grammars](Rules-and-Grammars)<br>
 [Actions and States](Actions-and-States)<br>
 [Rule Reference](Rule-Reference)<br>
@@ -10,5 +10,7 @@
 [Contrib Reference](Contrib-Reference)<br>
 [Control Hooks](Control-Hooks)<br>
 [Advanced Rules](Advanced-Rules)<br>
+[Switching Style](Switching-Style)<br>
 [Grammar Analysis](Grammar-Analysis)<br>
+[Calculator Example](Calculator-Example)<br>
 [2014 Refactoring](2014-Refactoring)

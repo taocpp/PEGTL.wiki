@@ -32,6 +32,16 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 * JSON grammar according to RFC 7159 (for UTF-8 encoded JSON only).
 * Ready for production use.
 
+###### `pegtl/contrib/raw_string.hh`
+
+* Grammar rules to parse Lua-5.1-style long literals.
+* An *opening long bracket of level n* is defined as an opening square bracket followed by *n* equal signs followed by another opening square bracket. So, an opening long bracket of level 0 is written as `[[`, an opening long bracket of level 1 is written as `[=[`, and so on.
+* A *closing long bracket* is defined similarly; for instance, a closing long bracket of level 4 is written as `]====]`.
+* A *long literal* starts with an opening long bracket of any level and ends at the first closing long bracket of the same level. It can contain any text except a closing bracket of the same level.
+* Literals in this bracketed form can run for several lines, do not interpret any escape sequences, and ignore long brackets of any other level.
+* For convenience, when the opening long bracket is immediately followed by a newline, the newline is not included in the string.
+* Ready for production use.
+
 ###### `pegtl/contrib/unescape.hh`
 
 This file does not contain a grammar, but rather:

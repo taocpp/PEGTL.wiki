@@ -34,12 +34,7 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 
 ###### `pegtl/contrib/raw_string.hh`
 
-* Grammar rules to parse Lua-5.1-style long literals.
-* An *opening long bracket of level n* is defined as an opening square bracket followed by *n* equal signs followed by another opening square bracket. So, an opening long bracket of level 0 is written as `[[`, an opening long bracket of level 1 is written as `[=[`, and so on.
-* A *closing long bracket* is defined similarly; for instance, a closing long bracket of level 4 is written as `]====]`.
-* A *long literal* starts with an opening long bracket of any level and ends at the first closing long bracket of the same level. It can contain any text except a closing bracket of the same level.
-* Literals in this bracketed form can run for several lines, do not interpret any escape sequences, and ignore long brackets of any other level.
-* For convenience, when the opening long bracket is immediately followed by a newline, the newline is not included in the string.
+* Grammar rules to parse Lua-style long (or raw) string literals.
 * Ready for production use.
 
 ###### `pegtl/contrib/unescape.hh`
@@ -60,10 +55,6 @@ This file does not contain a grammar, but rather:
 
 A simple calculator with many operators that shows how to use actions with a grammar that directly perform a calculation with correct operator precedence.
 
-###### `examples/dynamic_match.cc`
-
-Shows how to use a custom parsing rule to match strings that were previously matched by other grammar rules, i.e. how to match dynamic strings.
-
 ###### `examples/expression.cc`
 
 Similar to calculator but builds a kind of AST that respects operator precedence rather than directly calculating the result.
@@ -78,7 +69,7 @@ Shows how to use the custom error messages defined in `json_errors.hh` with the 
 
 ###### `examples/json_build_one.cc`
 
-Extends on `json_parse.cc` by parsing JSON files into generic JSON data structures using the "[switching-style](Switching-Style)" of managing the actions and states.
+Extends on `json_parse.cc` by parsing JSON files into generic JSON data structures using the "[switching style](Switching-Style)" of managing the actions and states.
 
 ###### `examples/json_build_two.cc`
 

@@ -62,7 +62,7 @@ $ ./hello_world 'Hello, Colin!'
 Good bye, Colin!
 $ ./hello_world 'Hallo, Paula!'
 terminate called after throwing an instance of 'pegtl::parse_error'
-  what():  argv:1:0: parse error matching hello::prefix
+  what():  argv[1]:1:0: parse error matching hello::prefix
 Aborted (core dumped)
 ```
 
@@ -71,22 +71,20 @@ the exception.
 
 ## Requirements
 
-The PEGTL makes use of several C++11 features.
-It was tested out-of-the-box with:
+The PEGTL requires at least one of
 
 * GCC 4.8
 * Clang 3.4
 * Visual Studio 2015
 
-on
+on either
 
 * Linux
 * Mac OS X
 * Windows
 
-It requires the `--std=c++11` compiler switch and is compatible with all
-newer versions of GCC and reasonably recent versions of Clang. It might
-also work with other compilers with good C++11 support on any sufficiently
+It requires C++11, e.g. using the `--std=c++11` compiler switch.
+It might also work with other compilers with good C++11 support on any sufficiently
 compatible platform.
 
 The PEGTL is written with an emphasis on clean code and is compatible with

@@ -56,7 +56,7 @@ Writing a new rule from scratch is covered in the [Advanced Rules](Advanced-Rule
 To give another example of what a small real-world grammar might look like, below is the grammar for a toy-version of S-expressions.
 It only supports proper lists, symbols, comments and numbers, and the numbers are only non-empty sequences of ASCII digits.
 
-The rule named `file` is the intended top-level rule of the grammar, i.e. the rule that is supplied as template argument to one of the [parse()-functions](Parser-Reference) in order to start a parsing run with this grammar.
+The rule named `file` is the intended top-level rule of the grammar, i.e. the rule that is supplied as template argument to one of the [`parse()`-functions](Parser-Reference) in order to start a parsing run with this grammar.
 
 ```c++
 using namespace pegtl;

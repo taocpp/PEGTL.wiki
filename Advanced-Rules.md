@@ -9,6 +9,11 @@ Consuming data from an input advances the pointer to the data that `input::begin
 The PEGTL makes one important assumption about all parsing rules; if a call to a `match()`-method does not return with `true` then the rule **must not** have consumed input.
 For performance reasons this assumption is neither ensured nor verified by the PEGTL.
 
+## Contents
+
+* [Simple Rules](#simple-rules)
+* [Complex Rules](#complex-rules)
+
 ## Simple Rules
 
 In the simplified rule, the `match()`-function is called with a single argument, the input.

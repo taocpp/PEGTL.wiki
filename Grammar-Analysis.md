@@ -33,7 +33,7 @@ struct bar
 
 When attempting to match `bar` against an input where the next character is not a digit the parser immediately goes into an infinite loop between `bar` calling `foo` and then `foo` calling `bar` again.
 
-Due to the differences regarding backtracking and non-deterministic behaviour, this kind of infinite loop is a frequent issue when translating a CFG into a PEG.
+Due to the differences regarding back-tracking and non-deterministic behaviour, this kind of infinite loop is a frequent issue when translating a CFG into a PEG.
 
 ## Background
 

@@ -1,3 +1,10 @@
+## Contents
+
+* [Hello, world!](#hello-world)
+* [Requirements](#requirements)
+* [Compilation](#compilation)
+* [Limitations](#limitations)
+
 ## Hello, world!
 
 Since the PEGTL is a parser library, here is an "inverse hello world" example that parses,
@@ -14,18 +21,35 @@ rather than prints, the string `Hello, foo!` for any sequence of alphabetic ASCI
 
 namespace hello
 {
+   // Parsing rule that matches a literal "Hello, ".
+
    struct prefix
          : pegtl::string< 'H', 'e', 'l', 'l', 'o', ',', ' ' > {};
+
+   // Parsing rule that matches a non-empty sequence of
+   // alphabetic ascii-characters with greedy-matching.
 
    struct name
          : pegtl::plus< pegtl::alpha > {};
 
+   // Parsing rule that matches a sequence of the 'prefix'
+   // rule, the 'name' rule, a literal "!", and 'eof'
+   // (end-of-file/input), and that throws an exception
+   // on failure.
+
    struct grammar
          : pegtl::must< prefix, name, pegtl::one< '!' >, pegtl::eof > {};
+
+   // Class template for user-defined actions that does
+   // nothing by default.
 
    template< typename Rule >
    struct action
          : pegtl::nothing< Rule > {};
+
+   // Specialisation of the user-defined action to do
+   // something when the 'name' rule succeeds; is called
+   // with the portion of the input that matched the rule.
 
    template<> struct action< name >
    {
@@ -34,11 +58,16 @@ namespace hello
          name = in.string();
       }
    };
-}
+
+} // hello
 
 int main( int argc, char * argv[] )
 {
    if ( argc > 1 ) {
+      // Start a parsing run of argv[1] with the string
+      // variable 'name' as additional argument to the
+      // action; then print what the action put there.
+
       std::string name;
       pegtl::parse< hello::grammar, hello::action >( 1, argv, name );
       std::cout << "Good bye, " << name << "!" << std::endl;
@@ -71,7 +100,7 @@ the exception.
 
 ## Requirements
 
-The PEGTL requires at least one of
+The PEGTL requires one of
 
 * GCC 4.8
 * Clang 3.4
@@ -96,10 +125,10 @@ are also used by the included `Makefile` by default.
 Since the PEGTL is a header-only library, _it doesn't itself need to be compiled_.
 In terms of installation for use in other projects, the following steps are required.
 
-- The `pegtl/` directory and `pegtl.hh` header should be copied somewhere, e.g.
+- The `pegtl/` directory, `pegtl.hh` header and `LICENSE` file should be copied somewhere, e.g.
 
   - to `/usr/local/include/` in order to use it system-wide, or
-  - to some appropriate directory within your project.
+  - to some appropriate directory within your project,
 
 - A compatible compiler with appropriate compiler switches must be used.
 - The compiler search-path for include files must include (no pun intended)

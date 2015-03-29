@@ -1,8 +1,15 @@
 Parsing, i.e. matching an input with a grammar rule, by itself only indicates whether (a portion of the input) is valid according to the grammar.
 In order to do something useful with the input, it is usually necessary to attach user-defined *actions* to one or more rules.
 An action is *applied* whenever its *anchor point*, i.e. the rule to which the action is attached, succeeds.
-Applying an action means that its `apply()`-method is called.
+Applying an action means that its static `apply()`-method is called.
 The first argument to an action application is always an instance of class `input` that represents the portion of the input consumed by the successful match of the rule.
+
+## Contents
+
+* [Actions](#actions)
+* [States](#states)
+* [Action Specialisation](#action-specialisation)
+* [Changing Actions](#changing-actions)
 
 ## Actions
 
@@ -17,14 +24,14 @@ struct my_actions
 
 Inheriting from `pegtl::nothing< Rule >` indicates to the PEGTL that no action is attached to `Rule`, i.e. that no `apply()`-method should be called for successful matches of `Rule`.
 
-To attach an action to `Rule` this class template has to be specialised for `Rule` with two important properties.
+To attach an action to `Rule`, this class template has to be specialised for `Rule` with two important properties.
 
 1. The specialisation *must not* inherit from `pegtl::nothing< Rule >`.
 
 2. An *appropriate* static `apply()`-method has to be implemented.
 
 The `apply()`-method has to take a const-reference to an instance of `pegtl::input` as first argument.
-As mentioned above, this input contains references to the matched portion of the input; its `number` and `offset` indicate the (line) number and (byte) offset of where the rule succeeded in the input.
+As mentioned above, this input contains references to the matched portion of the input; its `line` and `column` indicate the line number and (byte) offset of where the rule succeeded in the input.
 
 ```c++
 template<> struct my_actions< pegtl::plus< pegtl::digit > >
@@ -39,7 +46,7 @@ template<> struct my_actions< pegtl::plus< pegtl::digit > >
 
 ## States
 
-In most applications, the actions also need some kind of data or explicit user-defined parser *state* to operate on.
+In most applications, the actions also need some kind of data or user-defined (parser/action) *state* to operate on.
 Since the `apply()`-methods are `static`, they do not have an instance of the class of which they are a member function available for this purpose.
 Therefore the *state(s)* are an arbitrary collection of objects that are
 
@@ -122,3 +129,7 @@ struct foo
 ```
 
 This also allows using the same rules multiple times with different actions within the grammar.
+
+## Changing States
+
+[See the page on Switching Style](Switching-Style).

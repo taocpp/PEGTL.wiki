@@ -6,6 +6,15 @@ The control class must implement a set of static hook functions that are called 
 
 2. add custom debug logging to follow the details of a parsing run.
 
+## Contents
+
+* [Normal Control](#normal-control)
+* [Debug Functions](#debug-functions)
+* [Exception Throwing](#exception-throwing)
+* [Debugging and Tracing](#debugging-and-tracing)
+* [Advanced Control](#advanced-control)
+* [Changing Control](#changing-control)
+
 ## Normal Control
 
 The `normal` control class template included with the PEGTL is used by default and shows which hook functions there are.

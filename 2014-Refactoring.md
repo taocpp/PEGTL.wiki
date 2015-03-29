@@ -22,15 +22,14 @@ The important changes are listed below.
 - A large under-the-hood reorganisation has the benefit of preventing actions from being invoked on rules that are implementation details of other rules, e.g. the `pad< Rule, Padding >` rule contains `star< Padding >` in its implementation, so a specialisation of the action-class-template for `star< Padding >` would be called within `pad<>`, even though the `star< Pad >` was not explicitly written by the user; in PEGTL 1.y these unintended action invocations no longer occur.
 - Partial support for Unicode has been added in the form of some basic rules like `one<>` and `range<>` also being supplied in a UTF-8 (and experimental UCS-4) aware version(s) that can correctly process arbitrary code points from `0` to `0x10ffff`.
 - The supplied input class works together with the supplied exception throwing to support better error locations when performing nested file parsing, i.e. a `parse_error` contains a vector of parse positions.
-- Added a function to analyse a grammar for the presence of infinite loops, i.e. cycles in the rules that do not (necessarily) consume any input.
+- Added a function to analyse a grammar for the presence of infinite loops, i.e. cycles in the rules that do not (necessarily) consume any input like left recursion.
 - As actions are applied to a grammar in a non-invasive way, several common grammars were added to the PEGTL as documented in [Contrib Reference](Contrib-Reference).
 - The `list<>`-rule was replaced by a set of new list rules with different padding semantics.
 - The `at_one<>` and other rules `foo` that are merely shortcuts for `at< foo >` were removed.
 - The `if_then<>` rule was removed.
 - The `error_mode` flag was removed.
 - The semantics of the `must<>` rules was changed to convert local failure to global failure only for the immediate sub-rules of the `must<>` rules.
-- The `parse` methods no longer implicitly generate a global failure, they can return a local failure as a boolean value. If a global failure is required, `must<>` has to be added to the top-level grammar rule explicitly.
+- The `parse` methods no longer implicitly generate a global failure, they can return a local failure as a boolean value. If a global failure is required, the top-level grammar rule has to start with a `must<>`.
 
-Given the possible complexity of PEGs the relatively straightforward infinite loop analysis will not always give the correct result. It has however proven useful in finding issues with grammars converted from other, more descriptive (rather than imperative) forms where such infinite loops are not an issue.
-
-The previous 0.x versions of the PEGTL can still be found at http://code.google.com/p/pegtl.
+Given the possible complexity of PEGs the relatively straightforward infinite loop analysis will not always give the correct result.
+It has however proven useful in finding issues with grammars converted from other, more descriptive (rather than imperative) forms where such infinite loops are not an issue.

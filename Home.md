@@ -11,7 +11,6 @@ Documentation
   * [Limitations](Getting-Started#limitations)
 * [Rules and Grammars](Rules-and-Grammars)
   * [Combining Existing Rules](Rules-and-Grammars#combining-existing-rules)
-  * [Implementing New Rules](Rules-and-Grammars#implementing-new-rules)
 * [Actions and States](Actions-and-States)
   * [Actions](Actions-and-States#actions)
   * [States](Actions-and-States#states)

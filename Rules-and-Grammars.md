@@ -6,11 +6,6 @@ Implementing custom parsing rules can be done either by
 
 * implementing a rule from scratch, i.e. writing a class with certain properties.
 
-## Contents
-
-* [Combining Existing Rules](#combining-existing-rules)
-* [Implementing New Rules](#implementing-new-rules)
-
 ## Combining Existing Rules
 
 Combining existing rules is by far the more frequent way of creating new rules.

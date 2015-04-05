@@ -49,4 +49,5 @@ Documentation
 * [Switching Style](Switching-Style)
 * [Grammar Analysis](Grammar-Analysis)
 * [Calculator Example](Calculator-Example)
+* [Changelog](Changelog)
 * [2014 Refactoring](2014-Refactoring)

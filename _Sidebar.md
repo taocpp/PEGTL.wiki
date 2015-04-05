@@ -14,4 +14,5 @@
 [Switching Style](Switching-Style)<br>
 [Grammar Analysis](Grammar-Analysis)<br>
 [Calculator Example](Calculator-Example)<br>
+[Changelog](Changelog)<br>
 [2014 Refactoring](2014-Refactoring)

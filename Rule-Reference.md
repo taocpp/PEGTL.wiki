@@ -63,6 +63,7 @@ These rules are in namespace `::pegtl`.
 * Replaces all state arguments with a new instance `s` of type `S`.
 * `s` is constructed with the input and all previous states as arguments.
 * If `seq< R... >` succeeds then `s.success()` is called with the input and all previous states, too.
+* `s.success()` is called as `s.success( ... )` or `s.template success< A, Action, Control >( ... )`.
 
 ## Combinators
 

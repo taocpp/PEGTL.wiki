@@ -1,5 +1,10 @@
 ## Changelog
 
+#### 1.1.0
+
+* Improved Unicode support, especially for UTF-16 and surrogate pairs.
+* A state's `success()`-method can now have an extended signature to get access to the current `apply_mode`, *action*- and *control* class (template).
+
 #### 1.0.0
 
 * First release.

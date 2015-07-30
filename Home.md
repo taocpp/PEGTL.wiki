@@ -1,7 +1,5 @@
-Welcome to the PEGTL Wiki!
-
-Documentation
-=============
+PEGTL Documentation
+===================
 
 * [Introduction](https://github.com/ColinH/PEGTL)
 * [Getting Started](Getting-Started)
@@ -26,7 +24,8 @@ Documentation
   * [Atomic Rules](Rule-Reference#atomic-rules)
   * [ASCII Rules](Rule-Reference#ascii-rules)
   * [UTF-8 Rules](Rule-Reference#utf-8-rules)
-  * [UCS-4 Rules](Rule-Reference#ucs-4-rules)
+  * [UTF-16 Rules](Rule-Reference#utf-16-rules)
+  * [UTF-32 Rules](Rule-Reference#utf-32-rules)
   * [Full Index](Rule-Reference#full-index)
 * [Parser Reference](Parser-Reference)
   * [Input and Errors](Parser-Reference#input-and-errors)

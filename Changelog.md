@@ -2,10 +2,15 @@
 
 #### 1.1.0
 
+*Not yet released*
+
 * Improved Unicode support, especially for UTF-16 and surrogate pairs.
-* A state's `success()`-method can now have an extended signature to get access to the current `apply_mode`, *action*- and *control* class (template).
+* A [state](Rule-Reference#state-s-r-)'s `S::success()`-method can now have an extended signature to get access to the current `apply_mode`, *action*- and *control* class (template).
+* The `contrib/raw_string` now calls `Action<raw_string<...>::content>::apply()` with the user's state(s).
 
 #### 1.0.0
+
+Released on 2015-03-29
 
 * First release.
 

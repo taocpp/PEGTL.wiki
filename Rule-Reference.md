@@ -29,7 +29,8 @@ and therefore which rule will be used to call the control class' `raise()`-metho
 * [Atomic Rules](#atomic-rules)
 * [ASCII Rules](#ascii-rules)
 * [UTF-8 Rules](#utf-8-rules)
-* [UCS-4 Rules](#ucs-4-rules)
+* [UTF-16 Rules](#utf-16-rules)
+* [UTF-32 Rules](#utf-32-rules)
 * [Full Index](#full-index)
 
 ## Meta Rules
@@ -438,8 +439,6 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 
 These rules are in namespace `::pegtl::utf8`.
 
-The same rules are implemented for UTF-8 as are for UCS-4.
-
 A unicode code point is considered *valid* when it is in the range `0` to `0x10ffff`.
 
 ###### `any`
@@ -484,16 +483,71 @@ A unicode code point is considered *valid* when it is in the range `0` to `0x10f
 
 * Equivalent to `sor< range< C1, D1 >, range< C2, D2 >, ..., one< E > >`.
 
-## UCS-4 Rules
+## UTF-16 Rules
 
-These rules are in namespace `::pegtl::ucs4`.
+These rules are in namespace `::pegtl::utf16`.
 
-The same rules are implemented for UCS-4 as are for UTF-8.
+The UTF-16 rules are surrogate-pair-aware and will consume 4 bytes for a single matched code point, rather than 2, whenever a valid surrogate pair is detected. Following what appears to be "best" practice, it is *not* an error when a code unit in the range `0xd800` to `0xdfff` is encountered outside of a valid surrogate pair.
 
-UCS-4 support should be considered a proof-of-concept and the following limitations apply to the UCS-4 rules:
+UTF-16 support should be considered **experimental** and the following limitations apply to the UTF-16 rules:
 
 - Native byte order is assumed for the input.
 - Unaligned input leads to unaligned memory access.
+- The line and column numbers are not counted correctly.
+
+Unaligned memory is no problem on x86 compatible processors; on some other architectures like ARM an unaligned access will crash the application.
+
+###### `any`
+
+* Succeeds when the input contains at least 2 bytes, and:
+* The 2 (or 4) input bytes encode a valid unicode code point.
+* Consumes these 2 (or 4) bytes when it succeeds.
+
+###### `not_one< C, ... >`
+
+* Succeeds when the input contains at least 2 bytes, and:
+* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The input code point is **not** one of the given code points `C, ...`.
+* Consumes the 4 (or 4) bytes when it succeeds.
+
+###### `not_range< C, D >`
+
+* Succeeds when the input contains at least 2 bytes, and:
+* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The input code point `B` satisfies `B < C || D < B`.
+* Consumes the 2 (or 4) bytes when it succeeds.
+
+###### `one< C, ... >`
+
+* Succeeds when the input contains at least 2 bytes, and:
+* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The input code point is one of the given code points `C, ...`.
+* Consumes the 2 (or 4) bytes when it succeeds.
+
+###### `range< C, D >`
+
+* Succeeds when the input contains at least 2 bytes, and:
+* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The input code point `B` satisfies `C <= B && B <= D`.
+* Consumes the 2 (or 4) bytes when it succeeds.
+
+###### `ranges< C1, D1, C2, D2, ... >`
+
+* Equivalent to `sor< range< C1, D1 >, range< C2, D2 >, ... >`.
+
+###### `ranges< C1, D1, C2, D2, ..., E >`
+
+* Equivalent to `sor< range< C1, D1 >, range< C2, D2 >, ..., one< E > >`.
+
+## UTF-32 Rules
+
+These rules are in namespace `::pegtl::utf32`.
+
+UTF-32 support should be considered experimental and the following limitations apply to the UTF-32 rules:
+
+- Native byte order is assumed for the input.
+- Unaligned input leads to unaligned memory access.
+- The line and column numbers are not counted correctly.
 
 Unaligned memory is no problem on x86 compatible processors; on some other architectures like ARM an unaligned access will crash the application.
 
@@ -545,8 +599,9 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`alnum`](#alnum) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`alpha`](#alpha) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`any`](#any) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`any`](#any-2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`any`](#any-1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`any`](#any-2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`any`](#any-3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`at< R... >`](#at-r-) <sup>[(combinators)](#combinators)</sup>
 * [`blank`](#blank) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`bytes< Num >`](#bytes-num-) <sup>[(atomic rules)](#atomic-rules)</sup>
@@ -575,15 +630,18 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`must< R... >`](#must-r-) <sup>[(convenience)](#convenience)</sup>
 * [`not_at< R... >`](#not_at-r-) <sup>[(combinators)](#combinators)</sup>
 * [`not_one< C, ... >`](#not_one-c--) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`not_one< C, ... >`](#not_one-c---2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`not_one< C, ... >`](#not_one-c---1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`not_one< C, ... >`](#not_one-c---2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`not_one< C, ... >`](#not_one-c---3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`not_range< C, D >`](#not_range-c-d-) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`not_range< C, D >`](#not_range-c-d--2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`not_range< C, D >`](#not_range-c-d--1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`not_range< C, D >`](#not_range-c-d--2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`not_range< C, D >`](#not_range-c-d--3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`nul`](#nul) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`one< C, ... >`](#one-c--) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`one< C, ... >`](#one-c---2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`one< C, ... >`](#one-c---1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`one< C, ... >`](#one-c---2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`one< C, ... >`](#one-c---3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`opt< R... >`](#opt-r-) <sup>[(combinators)](#combinators)</sup>
 * [`pad< R, S, T = S >`](#pad-r-s-t--s-) <sup>[(convenience)](#convenience)</sup>
 * [`pad_opt< R, P >`](#pad_opt-r-p-) <sup>[(convenience)](#convenience)</sup>
@@ -591,14 +649,17 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`print`](#print) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`raise< T >`](#raise-t-) <sup>[(atomic rules)](#atomic-rules)</sup>
 * [`range< C, D >`](#range-c-d-) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`range< C, D >`](#range-c-d--2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`range< C, D >`](#range-c-d--1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`range< C, D >`](#range-c-d--2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`range< C, D >`](#range-c-d--3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`ranges< C1, D1, C2, D2, ... >`](#ranges-c1-d1-c2-d2--) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`ranges< C1, D1, C2, D2, ... >`](#ranges-c1-d1-c2-d2---2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`ranges< C1, D1, C2, D2, ... >`](#ranges-c1-d1-c2-d2---1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`ranges< C1, D1, C2, D2, ... >`](#ranges-c1-d1-c2-d2---2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`ranges< C1, D1, C2, D2, ... >`](#ranges-c1-d1-c2-d2---3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`ranges< C1, D1, C2, D2, ..., E >`](#ranges-c1-d1-c2-d2--e-) <sup>[(ascii rules)](#ascii-rules)</sup>
-* [`ranges< C1, D1, C2, D2, ..., E >`](#ranges-c1-d1-c2-d2--e--2) <sup>[(ucs-4 rules)](#ucs-4-rules)</sup>
 * [`ranges< C1, D1, C2, D2, ..., E >`](#ranges-c1-d1-c2-d2--e--1) <sup>[(utf-8 rules)](#utf-8-rules)</sup>
+* [`ranges< C1, D1, C2, D2, ..., E >`](#ranges-c1-d1-c2-d2--e--2) <sup>[(utf-16 rules)](#utf-16-rules)</sup>
+* [`ranges< C1, D1, C2, D2, ..., E >`](#ranges-c1-d1-c2-d2--e--3) <sup>[(utf-32 rules)](#utf-32-rules)</sup>
 * [`rep< Num, R... >`](#rep-num-r-) <sup>[(convenience)](#convenience)</sup>
 * [`rep_max< Max, R... >`](#rep_max-max-r-) <sup>[(convenience)](#convenience)</sup>
 * [`rep_min< Min, R, ... >`](#rep_min-min-r--) <sup>[(convenience)](#convenience)</sup>

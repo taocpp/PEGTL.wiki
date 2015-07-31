@@ -2,7 +2,7 @@
 
 #### 1.1.0
 
-*Not yet released*
+Released on 2015-07-31
 
 * Renamed namespace `pegtl::ucs4` to `pegtl::utf32` and generally adopted UTF-32 in all naming.
 * Added experimental support for UTF-16 similar to the previously existing UTF-32 parsing rules.

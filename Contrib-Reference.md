@@ -25,7 +25,7 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 ###### `pegtl/contrib/alphabet.hh`
 
 * Constants for ASCII letters.
-* Shortens `string<'f','o','o'>` to `string< f,o,o >`.
+* Shortens `string<'f','o','o'>` to `string<f,o,o>`.
 * Ready for production use.
 
 ###### `pegtl/contrib/http.hh`

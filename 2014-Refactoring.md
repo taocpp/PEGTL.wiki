@@ -8,7 +8,7 @@ The important changes are listed below.
 - Renamed some of the classes that have more words in their name to use an underscore, e.g. `ifmust<>` is now `if_must<>`.
 - The input layer was simplified and can only parse memory blocks and files which allows for some optimisations, with possible future work in this area to find a more generic solution if necessary.
 - Removed the rules `apply<>` and `if_apply<>` that were used to directly call actions from within the grammar, and:
-- Where the other method of attaching actions to rules in PEGTL 0.x required specialisation of a given class template `pegtl::action<>`, in PEGTL 1.y the action class template can be chosen by the user and changed at any point in the grammar.
+- Where the other method of attaching actions to rules in PEGTL 0.x required specialisation of a given class template `action<>`, in PEGTL 1.y the action class template can be chosen by the user and changed at any point in the grammar.
 - As a side-effect there is a much cleaner way of enabling and disabling actions in a portion of the grammar.
 - Actions now have access to the current position in the input, i.e. to the filename, and line and column number.
 - Actions now receive a pointer to, and the size of, the matched portion of the input (previously a `std::string` with a copy of the matched data), therefore:

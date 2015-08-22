@@ -380,6 +380,14 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 * The next input byte is one of `C, ...`.
 * Consumes one byte when it succeeds.
 
+###### `pegtl_istring_t( S )`
+
+* Macro where `pegtl_istring_t( "foo" )` can replace `istring< 'f', 'o', 'o' >`.
+
+###### `pegtl_string_t( S )`
+
+* Macro where `pegtl_string_t( "foo" )` can replace `string< 'f', 'o', 'o' >`.
+
 ###### `print`
 
 * Matches and consumes any single ASCII character traditionally defined as printable.

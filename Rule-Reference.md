@@ -652,6 +652,8 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`opt< R... >`](#opt-r-) <sup>[(combinators)](#combinators)</sup>
 * [`pad< R, S, T = S >`](#pad-r-s-t--s-) <sup>[(convenience)](#convenience)</sup>
 * [`pad_opt< R, P >`](#pad_opt-r-p-) <sup>[(convenience)](#convenience)</sup>
+* [`pegtl_istring_t()`](#pegtl_istring_t-s-) <sup>[(ascii rules)](#ascii_rules)</sup>
+* [`pegtl_string_t()`](#pegtl_string_t-s-) <sup>[(ascii rules)](#ascii_rules)</sup>
 * [`plus< R, ... >`](#plus-r--) <sup>[(combinators)](#combinators)</sup>
 * [`print`](#print) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`raise< T >`](#raise-t-) <sup>[(atomic rules)](#atomic-rules)</sup>

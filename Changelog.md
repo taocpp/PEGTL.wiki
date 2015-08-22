@@ -10,7 +10,7 @@ Released on TBD
    pegtl_string_t( "hello" )                 // New shortcut
 ```
 * Added `examples/abnf2pegtl` application that converts grammars based on [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) into a PEGTL C++ grammar.
-* Added integer constants for alphabetic ASCII letters to the `contrib` section. This was added for compatibility purposes, the above `pegtl_string_t` is more convenient and not limited to the alphabet.
+* Added integer constants for alphabetic ASCII letters to the `contrib` section.
 
 #### 1.1.0
 

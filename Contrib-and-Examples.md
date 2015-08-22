@@ -52,10 +52,14 @@ This file does not contain a grammar, but rather:
 
 ###### `pegtl/contrib/uri.hh`
 
-* URI grammar according to RFC [RFC 3986](https://tools.ietf.org/html/rfc3986).
+* URI grammar according to [RFC 3986](https://tools.ietf.org/html/rfc3986).
 * This is still experimental.
 
 ## Examples
+
+###### `examples/abnf2pegtl.cc`
+
+Reads a file with a grammar in [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) and converts it into corresponding PEGTL rule definitions in C++.
 
 ###### `examples/calculator.cc`
 

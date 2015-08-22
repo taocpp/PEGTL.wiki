@@ -5,8 +5,16 @@
 Released on TBD
 
 * Added `abnf2pegtl` application that converts grammars in [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) into a PEGTL C++ grammar.
-* Added integer constants for alphabetic ASCII letters to shorten `string< 'h', 'e', 'l', 'l', 'o' >` to `string<h,e,l,l,o>`.
-* Added macros `pegtl_string_t` and `pegtl_istring_t` to simplify `string< 'h', 'e', 'l', 'l', 'o' >` to `pegtl_string_t( "hello" )`.
+* Added integer constants for alphabetic ASCII letters to shorten string definitions as follows:
+```c++
+   pegtl::string< 'h', 'e', 'l', 'l', 'o' >  // Normal
+   pegtl::string<h,e,l,l,o>                  // New shortcut
+```
+* Added macros `pegtl_string_t` and `pegtl_istring_t` to simplify string definitions as follows:
+```c++
+   pegtl::string< 'h', 'e', 'l', 'l', 'o' >  // Normal
+   pegtl_string_t( "hello" )                 // New shortcut
+```
 
 #### 1.1.0
 

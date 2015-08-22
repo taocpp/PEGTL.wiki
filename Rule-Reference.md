@@ -383,10 +383,12 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 ###### `pegtl_istring_t( "..." )`
 
 * Macro where `pegtl_istring_t( "foo" )` can replace `istring< 'f', 'o', 'o' >`.
+* Works for strings up to 100 bytes of length (excluding trailing `'\0'`);
 
 ###### `pegtl_string_t( "..." )`
 
 * Macro where `pegtl_string_t( "foo" )` can replace `string< 'f', 'o', 'o' >`.
+* Works for strings up to 100 bytes of length (excluding trailing `'\0'`);
 
 ###### `print`
 

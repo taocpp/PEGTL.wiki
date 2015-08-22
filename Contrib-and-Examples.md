@@ -19,7 +19,7 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 
 ###### `pegtl/contrib/abnf.hh`
 
-* Core ABNF rules according to [RFC 5234](https://tools.ietf.org/html/rfc5234).
+* Core ABNF rules according to [RFC 5234, Appendix B](https://tools.ietf.org/html/rfc5234).
 * Ready for production use.
 
 ###### `pegtl/contrib/alphabet.hh`
@@ -65,7 +65,14 @@ This file does not contain a grammar, but rather:
 
 ###### `examples/abnf2pegtl.cc`
 
-Reads a file with a grammar in [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) and converts it into corresponding PEGTL rule definitions in C++.
+Reads a file with a grammar based on [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) and converts it into corresponding PEGTL rule definitions in C++. Some extensions and restrictions against RFC 5234 exist:
+
+* As we are defining PEGs, the alternations are now ordered (`sor<>`)
+* The *and*- and *not*-predicates from PEGs have been added as `&` and `!` respectively
+* All line endings (CR, LF, CRLF) are accepted
+* C++ identifier are formed by replacing the minus(es) of the rulename with underscore(s)
+* Reserved identifiers (keywords, ...) are rejected
+* When using numerical values, they must be within the range of the corresponding C++ data type
 
 ###### `examples/calculator.cc`
 

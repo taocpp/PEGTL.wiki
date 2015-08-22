@@ -19,7 +19,7 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 
 ###### `pegtl/contrib/abnf.hh`
 
-* Core ABNF rules according to RFC 5234.
+* Core ABNF rules according to [RFC 5234](https://tools.ietf.org/html/rfc5234).
 * Ready for production use.
 
 ###### `pegtl/contrib/alphabet.hh`
@@ -30,12 +30,12 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 
 ###### `pegtl/contrib/http.hh`
 
-* HTTP 1.1 grammar according to RFC 7230.
+* HTTP 1.1 grammar according to [RFC 7230](https://tools.ietf.org/html/rfc7230).
 * This is still experimental.
 
 ###### `pegtl/contrib/json.hh`
 
-* JSON grammar according to RFC 7159 (for UTF-8 encoded JSON only).
+* JSON grammar according to [RFC 7159](https://tools.ietf.org/html/rfc7159) (for UTF-8 encoded JSON only).
 * Ready for production use.
 
 ###### `pegtl/contrib/raw_string.hh`
@@ -52,7 +52,7 @@ This file does not contain a grammar, but rather:
 
 ###### `pegtl/contrib/uri.hh`
 
-* URI grammar according to RFC 3986.
+* URI grammar according to RFC [RFC 3986](https://tools.ietf.org/html/rfc3986).
 * This is still experimental.
 
 ## Examples
@@ -83,7 +83,7 @@ Extends on `json_parse.cc` by parsing JSON files into generic JSON data structur
 
 ###### `examples/lua53_parse.cc`
 
-Parses all files passed on the command line with a slightly experimental grammar that should correspond to the Lua 5.3 lexer and parser.
+Parses all files passed on the command line with a slightly experimental grammar that should correspond to the [Lua](http://www.lua.org/) 5.3 lexer and parser.
 
 ###### `examples/mmap_test.cc`
 

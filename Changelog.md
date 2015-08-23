@@ -2,7 +2,7 @@
 
 #### 1.2.0
 
-Released on TBD
+Released on 2015-08-23
 
 * Added [`pegtl_string_t`](Rule-Reference#pegtl_string_t--) and [`pegtl_istring_t`](Rule-Reference#pegtl_istring_t--) to simplify string definitions as follows:
 ```c++

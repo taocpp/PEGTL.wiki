@@ -4,13 +4,13 @@
 
 Released on TBD
 
-* Added `pegtl_string_t` and `pegtl_istring_t` to simplify string definitions as follows:
+* Added [`pegtl_string_t`](Rule-Reference#pegtl_string_t--) and [`pegtl_istring_t`](Rule-Reference#pegtl_istring_t--) to simplify string definitions as follows:
 ```c++
    pegtl::string< 'h', 'e', 'l', 'l', 'o' >  // Normal
    pegtl_string_t( "hello" )                 // New shortcut
 ```
-* Added `examples/abnf2pegtl` application that converts grammars based on [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) into a PEGTL C++ grammar.
-* Added integer constants for alphabetic ASCII letters to the `contrib` section.
+* Added [`examples/abnf2pegtl.cc`](Contrib-and-Examples#examplesabnf2pegtlcc) application that converts grammars based on [ABNF (RFC 5234)](https://tools.ietf.org/html/rfc5234) into a PEGTL C++ grammar.
+* Added [`contrib/alphabet.hh`](Contrib-and-Examples#pegtlcontribalphabethh) with integer constants for alphabetic ASCII letters.
 
 #### 1.1.0
 

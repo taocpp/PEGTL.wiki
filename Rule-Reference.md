@@ -382,14 +382,16 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 
 ###### `pegtl_istring_t( "..." )`
 
-* **Macro** where `pegtl_istring_t( "foo" )` yields `pegtl::ascii::istring< 'f', 'o', 'o' >`.
+* Macro where `pegtl_istring_t( "foo" )` yields<br>
+  `pegtl::ascii::istring< 'f', 'o', 'o' >`.
 * The argument must be a string literal.
 * Works for strings up to 100 bytes of length (excluding trailing `'\0'`).
 * Embedded `'\0'` will terminate early, e.g., `pegtl_istring_t( "x\0y" )` yields `pegtl::ascii::istring< 'x' >`.
 
 ###### `pegtl_string_t( "..." )`
 
-* **Macro** where `pegtl_string_t( "foo" )` yields `pegtl::ascii::string< 'f', 'o', 'o' >`.
+* Macro where `pegtl_string_t( "foo" )` yields<br>
+  `pegtl::ascii::string< 'f', 'o', 'o' >`.
 * The argument must be a string literal.
 * Works for strings up to 100 bytes of length (excluding trailing `'\0'`).
 * Embedded `'\0'` will terminate early, e.g., `pegtl_string_t( "x\0y" )` yields `pegtl::ascii::string< 'x' >`.

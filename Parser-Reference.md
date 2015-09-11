@@ -163,13 +163,9 @@ To see the tracing in action, the supplied example `examples/uri_trace.cc` can b
 
 All of the following parser classes reside in namespace `pegtl`.
 
-The two classes `read_parser` and `mmap_parser` allow parsing the contents of a file.
-Their interfaces are identical and the only difference is with how the file is accessed:
+The parser class `file_parser` allows parsing the contents of a file.
 
-- Class `read_parser` reads with `read(2)` and caches the entire content of the file when it is constructed.
-- Class `mmap_parser` uses `mmap(2)` to map the contents of the file and only caches the file size in the constructor.
-
-Both are implemented as classes, rather than functions, in order to retain the to-be-parsed data across the call to the `parse()`-function so that, in case of an exception while parsing, it is possible to access the data and use it for error messages.
+It is implemented as a class, rather than a function, in order to retain the to-be-parsed data across the call to the `parse()`-function so that, in case of an exception while parsing, it is possible to access the data and use it for error messages.
 
 The (template) arguments to the `parse()` member function are the same as for the stand-alone `parse()` functions above.
 
@@ -181,12 +177,12 @@ The `input` returned by the `input()` method represents the *remaining* data fro
 Advancing the input consists of advancing the pointer to the beginning of the data, and decrementing the size accordingly.
 
 ```c++
-class read_parser
+class file_parser
 {
 public:
    explicit
-   read_parser( const std::string & filename );
-   read_parser( const std::string & filename,
+   file_parser( const std::string & filename );
+   file_parser( const std::string & filename,
                 const input & from )
 
    // Returns the source of the data, i.e. the filename.
@@ -203,27 +199,14 @@ public:
 };
 ```
 
-The `mmap_parser` is only included when compiling with GCC or Clang.
+###### Implementation
 
-```c++
-class mmap_parser
-{
-public:
-   explicit
-   mmap_parser( const std::string & filename );
-   mmap_parser( const std::string & filename,
-                const input & from )
+The interface shown above is actually of the two classes `read_parser` and `mmap_parser`.
+Their interfaces are identical and the only difference is with how the file is accessed:
 
-   // Returns the source of the data, i.e. the filename.
-   const std::string & source() const;
+- Class `read_parser` reads with `read(2)` and caches the entire content of the file when it is constructed.
+- Class `mmap_parser` uses `mmap(2)` to map the contents of the file and only caches the file size in the constructor.
 
-   // Returns an input for the remaining content of the file.
-   const pegtl::input & input() const;
+The `mmap_parser` is only available when compiling on Unix or Mac OS X, in which case `file_parser` is an alias for `mmap_parser`. Otherwise `file_parser` is an alias for `read_parser`.
 
-   template< typename Rule,
-             template< typename ... > class Action = nothing,
-             template< typename ... > class Control = normal,
-             typename ... States >
-   bool parse( States && ... st );
-};
-```
+It is also possible to directly use the classes `read_parser` and `mmap_parser` as such, taking into account that the latter will not always be available.

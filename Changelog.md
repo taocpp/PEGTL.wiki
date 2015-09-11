@@ -1,5 +1,12 @@
 ## Changelog
 
+#### Next
+
+Released in the future
+
+* Added [`file_parser`](Parser-Reference#parser-classes) as alias for [`mmap_parser`](Parser-Reference#parser-classes) or [`read_parser`](Parser-Reference#parser-classes) depending on availability of the former.
+* Added coverage test and improved test coverage to 100%.
+
 #### 1.2.0
 
 Released on 2015-08-23

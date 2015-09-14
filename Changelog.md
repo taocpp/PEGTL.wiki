@@ -5,6 +5,7 @@
 Released in the future
 
 * Added [`file_parser`](Parser-Reference#parser-classes) as alias for [`mmap_parser`](Parser-Reference#parser-classes) or [`read_parser`](Parser-Reference#parser-classes) depending on availability of the former.
+* Added Clang 3.7 to the automated tests.
 * Added MacOS X with XCode 6 and XCode 7 to the automated tests.
 * Added coverage test and improved test coverage to 100%.
 

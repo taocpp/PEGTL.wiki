@@ -2,7 +2,11 @@
 
 #### Next
 
-Released in the future
+
+
+#### 1.2.1
+
+Released on 2015-09-21
 
 * Added [`file_parser`](Parser-Reference#parser-classes) as alias for [`mmap_parser`](Parser-Reference#parser-classes) or [`read_parser`](Parser-Reference#parser-classes) depending on availability of the former.
 * Added Clang 3.7 to the automated tests.

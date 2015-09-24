@@ -2,7 +2,9 @@
 
 #### Next
 
+Released in the future
 
+* Added JSON test suite from http://json.org/JSON_checker/.
 
 #### 1.2.1
 

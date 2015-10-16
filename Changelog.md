@@ -5,6 +5,7 @@
 Released in the future
 
 * Added JSON test suite from http://json.org/JSON_checker/.
+* Optimised bumping the input forward and string unescaping.
 
 #### 1.2.1
 

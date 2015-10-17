@@ -6,6 +6,7 @@ Released in the future
 
 * Added JSON test suite from http://json.org/JSON_checker/.
 * Optimised bumping the input forward and string unescaping.
+* Promoted `examples/json_changes.hh` to `pegtl/contrib/changes.hh`.
 
 #### 1.2.1
 

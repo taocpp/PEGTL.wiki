@@ -35,4 +35,4 @@ For an example see `pegtl/contrib/raw_string.hh` where a state-switch is necessa
 
 For an example of how to build a generic JSON data structure with the "external switching style" see `examples/json_build_one.cc`.
 
-The actual switching control classes are defined in `examples/json_changes.hh` and can be used as template for custom switching.
+The actual switching control classes are defined in `pegtl/contrib/changes.hh` and can be used as template for custom switching.

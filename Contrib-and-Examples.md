@@ -28,6 +28,11 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 * Shortens `string<'f','o','o'>` to `string<f,o,o>`.
 * Ready for production use.
 
+###### `pegtl/contrib/changes.hh`
+
+* Control class components for [switching style](Switching-Style).
+* Ready for production use but might be changed in the future.
+
 ###### `pegtl/contrib/http.hh`
 
 * HTTP 1.1 grammar according to [RFC 7230](https://tools.ietf.org/html/rfc7230).

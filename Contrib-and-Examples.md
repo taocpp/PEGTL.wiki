@@ -30,7 +30,7 @@ For all questions and remarks contact us at **pegtl (at) colin-hirsch.net**.
 
 ###### `pegtl/contrib/changes.hh`
 
-* Control class components for [switching style](Switching-Style).
+* Control class components for [external switching style](Switching-Style).
 * Ready for production use but might be changed in the future.
 
 ###### `pegtl/contrib/http.hh`

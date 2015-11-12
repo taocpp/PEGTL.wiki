@@ -4,6 +4,13 @@
 
 Released in the future
 
+* (Nothing yet)
+
+#### 1.2.2
+
+Released 2015-11-12 
+
+* Improved the JSON grammar and JSON string escaping.
 * Added JSON test suite from http://json.org/JSON_checker/.
 * Optimised bumping the input forward and string unescaping.
 * Promoted `examples/json_changes.hh` to `pegtl/contrib/changes.hh`.

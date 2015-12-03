@@ -4,7 +4,7 @@
 
 Released in the future
 
-* (Nothing yet)
+* Simplified grammar analysis algorithm (and more `analyze()` tests).
 
 #### 1.2.2
 

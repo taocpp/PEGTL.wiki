@@ -48,11 +48,7 @@ enum class rule_type : char
    ANY,
    OPT,
    SEQ,
-   SOR,
-   PLUS,
-   STAR,
-   UNTIL,
-   IF
+   SOR
 };
 ```
 
@@ -64,10 +60,6 @@ The names of the enum values correspond to one of the PEGTL rule classes that ha
 * `OPT` is for rules where "success implies consumption" is false; assumes bounded repetition of conjunction of sub-rules.
 * `SEQ` is for rules where consumption on success depends on non-zero bounded repetition of the conjunction of sub-rules.
 * `SOR` is for rules where consumption on success depends on non-zero bounded repetition of the disjunction of sub-rules.
-* `PLUS` is similar to `SEQ` but for non-zero unbounded repetition of conjunction of sub-rules.
-* `STAR` is similar to `SEQ` but for optional unbounded repetition of conjunction of sub-rules.
-* `UNTIL` is for the specific handling of `until` rules.
-* `IF` is for specific handling of `if_must`/`if_must_else`/`if_then_else` rules.
 
 At the beginning of an `analyze()`-run the function `R::analyze_t::insert()` is called for all rules `R` in the grammar in order to insert the information about the rule `R` into a data structure.
 
@@ -75,6 +67,6 @@ At the beginning of an `analyze()`-run the function `R::analyze_t::insert()` is 
 
 For custom rules it should usually be sufficient to follow the lead of the rules supplied with the PEGTL and define `analyze_t` to either `pegtl::analysis::generic` or `pegtl::analysis::counted`.
 In both cases, the `rule_type` and the list of sub-rules must be supplied as template parameters.
-Class `pegtl::analysis::counted` additionally takes an integer argument `Count` with the assumption being that a count of zero indicates that everything the rule type is `OPTIONAL` while a non-zero count uses the rule type given as template parameter.
+Class `pegtl::analysis::counted` additionally takes an integer argument `Count` with the assumption being that a count of zero indicates that everything the rule type is `OPT` while a non-zero count uses the rule type given as template parameter.
 
 When a custom rule goes beyond what can be currently expressed and all other questions, please contact the authors at **pegtl (at) colin-hirsch.net**.

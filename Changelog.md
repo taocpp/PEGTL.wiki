@@ -4,6 +4,7 @@
 
 Released in the future
 
+* Android compatibility.
 * Simplified grammar analysis algorithm (and more `analyze()` tests).
 
 #### 1.2.2

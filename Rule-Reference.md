@@ -515,36 +515,36 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 ###### `any`
 
 * Succeeds when the input contains at least 2 bytes, and:
-* The 2 (or 4) input bytes encode a valid unicode code point.
+* The next 2 (or 4) input bytes encode a valid unicode code point.
 * Consumes these 2 (or 4) bytes when it succeeds.
 
 ###### `not_one< C, ... >`
 
 * Succeeds when the input contains at least 2 bytes, and:
-* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The next 2 (or 4) input bytes encode a valid unicode code point, and:
 * The input code point is **not** one of the given code points `C, ...`.
-* Consumes the 4 (or 4) bytes when it succeeds.
+* Consumes these 2 (or 4) bytes when it succeeds.
 
 ###### `not_range< C, D >`
 
 * Succeeds when the input contains at least 2 bytes, and:
-* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The next 2 (or 4) input bytes encode a valid unicode code point, and:
 * The input code point `B` satisfies `B < C || D < B`.
-* Consumes the 2 (or 4) bytes when it succeeds.
+* Consumes these 2 (or 4) bytes when it succeeds.
 
 ###### `one< C, ... >`
 
 * Succeeds when the input contains at least 2 bytes, and:
-* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The next 2 (or 4) input bytes encode a valid unicode code point, and:
 * The input code point is one of the given code points `C, ...`.
-* Consumes the 2 (or 4) bytes when it succeeds.
+* Consumes these 2 (or 4) bytes when it succeeds.
 
 ###### `range< C, D >`
 
 * Succeeds when the input contains at least 2 bytes, and:
-* The 2 (or 4) input bytes encode a valid unicode code point, and:
+* The next 2 (or 4) input bytes encode a valid unicode code point, and:
 * The input code point `B` satisfies `C <= B && B <= D`.
-* Consumes the 2 (or 4) bytes when it succeeds.
+* Consumes these 2 (or 4) bytes when it succeeds.
 
 ###### `ranges< C1, D1, C2, D2, ... >`
 
@@ -569,36 +569,36 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 ###### `any`
 
 * Succeeds when the input contains at least 4 bytes, and:
-* The 4 input bytes encode a valid unicode code point.
+* The next 4 input bytes encode a valid unicode code point.
 * Consumes these 4 bytes when it succeeds.
 
 ###### `not_one< C, ... >`
 
 * Succeeds when the input contains at least 4 bytes, and:
-* The 4 input bytes encode a valid unicode code point, and:
+* The next 4 input bytes encode a valid unicode code point, and:
 * The input code point is **not** one of the given code points `C, ...`.
-* Consumes the 4 bytes when it succeeds.
+* Consumes these 4 bytes when it succeeds.
 
 ###### `not_range< C, D >`
 
 * Succeeds when the input contains at least 4 bytes, and:
-* The 4 input bytes encode a valid unicode code point, and:
+* The next 4 input bytes encode a valid unicode code point, and:
 * The input code point `B` satisfies `B < C || D < B`.
-* Consumes the 4 bytes when it succeeds.
+* Consumes these 4 bytes when it succeeds.
 
 ###### `one< C, ... >`
 
 * Succeeds when the input contains at least 4 bytes, and:
-* The 4 input bytes encode a valid unicode code point, and:
+* The next 4 input bytes encode a valid unicode code point, and:
 * The input code point is one of the given code points `C, ...`.
-* Consumes the 4 bytes when it succeeds.
+* Consumes these 4 bytes when it succeeds.
 
 ###### `range< C, D >`
 
 * Succeeds when the input contains at least 4 bytes, and:
-* The 4 input bytes encode a valid unicode code point, and:
+* The next 4 input bytes encode a valid unicode code point, and:
 * The input code point `B` satisfies `C <= B && B <= D`.
-* Consumes the 4 bytes when it succeeds.
+* Consumes these 4 bytes when it succeeds.
 
 ###### `ranges< C1, D1, C2, D2, ... >`
 

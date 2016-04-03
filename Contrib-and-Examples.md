@@ -75,11 +75,14 @@ Reads a file with a grammar based on [ABNF (RFC 5234)](https://tools.ietf.org/ht
 
 ###### `examples/calculator.cc`
 
-A simple calculator with many operators that shows how to use actions with a grammar that directly perform a calculation with correct operator precedence.
+A calculator with all binary operators from the C language that shows
+
+* how to use stack-based actions to perform a calculation on-the-fly during the parsing run, and
+* how to build a grammar with a run-time data structure for arbitrary binary operators with arbitrary precedence and associativity.
 
 ###### `examples/expression.cc`
 
-Similar to calculator but builds a kind of AST that respects operator precedence rather than directly calculating the result.
+Similar to `calculator.cc`, but builds a kind of AST that respects operator precedence (instead of directly evaluating the expression).
 
 ###### `examples/hello_world.cc`
 

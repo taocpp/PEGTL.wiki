@@ -4,7 +4,7 @@
 
 Released in the future
 
-* Android compatibility.
+* Tentative Android compatibility.
 * Change file reader to open files in binary mode.
 * Simplified grammar analysis algorithm (and more `analyze()` tests).
 

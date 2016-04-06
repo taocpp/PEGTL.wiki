@@ -323,13 +323,12 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 
 ###### `eol`
 
-* Matches and consumes a single ASCII line-feed character.
-* Equivalent to `one< '\n' >`.
+* Matches and consumes a Unix or Dos line ending, i.e. an ASCII line-feed character (`"\n"`) or carriage-return plus line-feed (`"\r\n"`).
+* Equivalent to `sor< one< '\n' >, string< '\r', '\n' > >`.
 
 ###### `eolf`
 
-* Matches and consumes a single ASCII line-feed character **or** succeeds at end-of-file.
-* Equivalent to `sor< eol, eof >`.
+* Equivalent to `sor< eof, eol >`.
 
 ###### `identifier_first`
 

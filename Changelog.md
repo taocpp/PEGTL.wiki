@@ -1,5 +1,11 @@
 ## Changelog
 
+#### 1.3.1
+
+Released 2016-04-06
+
+* Fixed unit test to use `eol` instead of hard-coded line ending.
+
 #### 1.3.0
 
 Released 2016-04-06

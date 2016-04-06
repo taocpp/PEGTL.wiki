@@ -5,7 +5,9 @@
 Released in the future
 
 * Tentative Android compatibility.
+* Fixed build with MinGW on Windows.
 * Change file reader to open files in binary mode.
+* Optimised bumping the input forward and removed little used bump function.
 * Simplified grammar analysis algorithm (and more `analyze()` tests).
 
 #### 1.2.2

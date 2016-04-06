@@ -7,6 +7,7 @@ Released in the future
 * Tentative Android compatibility.
 * Fixed build with MinGW on Windows.
 * Change file reader to open files in binary mode.
+* Changed `eol` and `eolf` to accept both Unix and Dos line endings.
 * Optimised bumping the input forward and removed little used bump function.
 * Simplified grammar analysis algorithm (and more `analyze()` tests).
 

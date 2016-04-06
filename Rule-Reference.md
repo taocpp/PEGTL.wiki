@@ -323,7 +323,7 @@ and all possible byte values excluding `'a'`, respectively. However the characte
 
 ###### `eol`
 
-* Matches and consumes a Unix or Dos line ending, i.e. an ASCII line-feed character (`"\n"`) or carriage-return plus line-feed (`"\r\n"`).
+* Matches and consumes a Unix or MS-DOS line ending.
 * Equivalent to `sor< one< '\n' >, string< '\r', '\n' > >`.
 
 ###### `eolf`

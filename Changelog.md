@@ -1,13 +1,13 @@
 ## Changelog
 
-#### Next
+#### 1.3.0
 
-Released in the future
+Released 2016-04-06
 
 * Tentative Android compatibility.
 * Fixed build with MinGW on Windows.
-* Change file reader to open files in binary mode.
-* Changed `eol` and `eolf` to accept both Unix and Dos line endings.
+* Changed file reader to open files in binary mode.
+* Changed `eol` and `eolf` to accept both Unix and MS-DOS line endings.
 * Optimised bumping the input forward and removed little used bump function.
 * Simplified grammar analysis algorithm (and more `analyze()` tests).
 

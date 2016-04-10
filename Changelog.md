@@ -1,5 +1,11 @@
 ## Changelog
 
+#### Next
+
+Released in the future
+
+* Template over input class in remaining places.
+
 #### 1.3.1
 
 Released 2016-04-06

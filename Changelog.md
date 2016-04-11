@@ -4,7 +4,10 @@
 
 Released in the future
 
-* Template over input class in remaining places.
+* Added support for C streams, i.e. `std::istream`.
+* Added support for C++ streams, i.e. `std::FILE *`.
+* Added support for user-defined incremental input readers.
+* Split class `input` into `memory_input` and `action_input`.
 
 #### 1.3.1
 

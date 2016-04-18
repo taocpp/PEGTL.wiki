@@ -175,7 +175,11 @@ bool parse_istream( std::istream & stream,
                     const std::string & source,
                     const std::size_t maximum,
                     States && ... st );
+```
 
+#### Nested Streaming Parser Functions
+
+```c++
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,

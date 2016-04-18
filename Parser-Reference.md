@@ -150,9 +150,17 @@ bool parse_string_nested( const Outer & io,
 
 Please read [the page on stream parsing](Stream-Parsing) for details on the `maximum` argument, and **how to prepare a grammar for incremental parsing support**.
 
-Note that `parse_stdin()` is a convenience function that calls `parse_cstream()` with the appropriate arguments.
+* The `parse_stdin()` function calls `parse_cstream()` with the appropriate arguments.
+* The `parse_cstring()` function performs incremental parsing until a terminating `\0`-byte is found, it does not call `strlen()` or similar to determine the length of the string (as would be required for one of the memory parser functions above).
 
 ```c++
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename ... States >
+bool parse_stdin( const std::size_t maximum,
+                  States && ... st );
+
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
@@ -166,8 +174,10 @@ template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
           typename ... States >
-bool parse_stdin( const std::size_t maximum,
-                  States && ... st );
+bool parse_cstring( const char * string,
+                    const char * source,
+                    const std::size_t maximum,
+                    States && ... st );
 
 template< typename Rule,
           template< typename ... > class Action = nothing,
@@ -193,6 +203,16 @@ bool parse_cstream_nested( const Outer & oi,
                            const std::size_t maximum,
                            States && ... st );
 
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename Outer,
+          typename ... States >
+bool parse_cstring_nested( const Outer & oi,
+                           const char * string,
+                           const char * source,
+                           const std::size_t maximum,
+                           States && ... st );
 
 template< typename Rule,
           template< typename ... > class Action = nothing,

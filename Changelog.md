@@ -8,6 +8,7 @@ Released in the future
 * Added support for C streams, i.e. `std::FILE *`.
 * Added support for C++ streams, i.e. `std::istream`.
 * Added support for user-defined incremental input readers.
+* Removed the `begin` member from class `position_info`.
 * Refactored the `input` class into multiple classes.
 * Refactored the handling of nested parsing.
 

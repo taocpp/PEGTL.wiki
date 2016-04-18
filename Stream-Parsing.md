@@ -1,0 +1,4 @@
+- Explain class `buffer_input`.
+- Document parsing functions.
+- Document reader class concept.
+- Document discard (and require) rules.

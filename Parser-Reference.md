@@ -13,12 +13,12 @@ In order to allow for error messages of the form "error in file F1 line L1 inclu
 
 ## Contents
 
-  * [Input and Errors](#input-and-errors)
+  * [Input and Copying](#input-and-copying)
   * [Parser Functions](#parser-functions)
   * [Tracer Functions](#tracer-functions)
   * [Parser Classes](#parser-classes)
 
-## Inputs and Copying
+## Input and Copying
 
 During a parsing run, the PEGTL uses the an *input* class, e.g. `pegtl::memory_input`, to reference, and pass around references to, (portions of) the input data.
 
@@ -114,9 +114,9 @@ For example when parsing a file A that includes a file B, any error messages and
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
-          typename Input,
+          typename Outer,
           typename ... States >
-bool parse_memory_nested( const Input & outer,
+bool parse_memory_nested( const Outer & io,
                           const char * data,
                           const char * dend,
                           const char * source,
@@ -125,9 +125,9 @@ bool parse_memory_nested( const Input & outer,
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
-          typename Input,
+          typename Outer,
           typename ... States >
-bool parse_memory_nested( const Input & outer,
+bool parse_memory_nested( const Outer & io,
                           const char * data,
                           const std::size_t size,
                           const char * source,
@@ -136,9 +136,9 @@ bool parse_memory_nested( const Input & outer,
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
-          typename Input,
+          typename Outer,
           typename ... States >
-bool parse_string_nested( const Input & nest,
+bool parse_string_nested( const Outer & io,
                           const std::string & data,
                           const std::string & source,
                           States && ... st );
@@ -191,9 +191,9 @@ public:
    template< typename Rule,
              template< typename ... > class Action = nothing,
              template< typename ... > class Control = normal,
-             typename Input,
+             typename Outer,
              typename ... States >
-   bool parse_nested( const Input & outer, States && ... st );
+   bool parse_nested( const Outer & io, States && ... st );
 };
 ```
 

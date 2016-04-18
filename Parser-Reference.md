@@ -46,6 +46,8 @@ p.parse< my_grammar >( s );
 
 All of the following parser functions reside in namespace `pegtl`.
 
+#### Memory Parser Functions
+
 The first functions take an already initialised instance of an input class and parses it with the given `Rule`, `Action` and `Control`.
 
 ```c++
@@ -58,11 +60,7 @@ bool parse_input( Input & in,
                   States && ... st );
 ```
 
-**All** of the following functions that parse a memory block only keep a pointer and do **not** copy the data!
-
-The following parser functions parse a given memory block (from which the required `input` instance is created internally).
-
-The first two functions should be self-explanatory, the third function uses `data.data()` and `data.size()`, and the final function uses `argv[ argn ]` as pointer to the block and calls `::strlen()` to determine its length.
+The following parse functions only keep a reference to a memory block and **do not copy** the input data!
 
 ```c++
 template< typename Rule,
@@ -100,12 +98,19 @@ bool parse_arg( const int argn,
             States && ... st );
 ```
 
-The final parser functions are for nested parsing, i.e. when starting a parsing run within an already active one.
-The `nest` argument is only required to generate error messages that take into account the nested parsing.
-
-For example when parsing a file A that includes a file B, any error messages and error positions in the `parse_error` class should indicate both the position in B where the actual error occurred as well as the position in A where file B was included and parsed.
+#### Nested Memory Parser Functions
 
 ```c++
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename Outer,
+          typename Input,
+          typename ... States >
+bool parse_input_nested( const Outer & oi,
+                         Input & in,
+                         States && ... st );
+
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,
@@ -137,6 +142,62 @@ bool parse_string_nested( const Outer & io,
                           const std::string & data,
                           const std::string & source,
                           States && ... st );
+```
+
+#### Streaming Parser Functions
+
+Please read [the page on stream parsing](Stream-Parsing) for details on the `maximum` argument, and **how to prepare a grammar for incremental parsing support**.
+
+Note that `parse_stdin()` is a convenience function that calls `parse_cstream()` with the appropriate arguments.
+
+```c++
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename ... States >
+bool parse_cstream( std::FILE * stream,
+                    const char * source,
+                    const std::size_t maximum,
+                    States && ... st );
+
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename ... States >
+bool parse_stdin( const std::size_t maximum,
+                  States && ... st );
+
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename ... States >
+bool parse_istream( std::istream & stream,
+                    const std::string & source,
+                    const std::size_t maximum,
+                    States && ... st );
+
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename Outer,
+          typename ... States >
+bool parse_cstream_nested( const Outer & oi,
+                           std::FILE * stream,
+                           const char * source,
+                           const std::size_t maximum,
+                           States && ... st );
+
+
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename Outer,
+          typename ... States >
+bool parse_istream_nested( const Outer & oi,
+                           std::istream & stream,
+                           const std::string & source,
+                           const std::size_t maximum,
+                           States && ... st );
 ```
 
 ## Tracer Functions

@@ -4,7 +4,7 @@ All parser functions and classes make use of the following template parameters a
 - `Action<>` is the class template [specialised for user-defined actions during the parsing run](Actions-and-States).
 - `Control<>` is the class template that [controls debugging and throwing of exceptions](Control-Hooks).
 - `States` are [the additional arguments that are forwarded to all actions](Actions-and-States) and [control hooks](Control-Hooks).
-- `Outer` is the type of the outer input for a nested parsing run in the context of an outer parsing run.
+- `Outer` is the type of the outer input for a nested parsing run inside an outer parsing run.
 
 The `Rule` class *has* to be provided in order to have something to match against while parsing, some `Action<>` *usually* has to be provided (to actually *do* something while parsing, rather than only checking adherence of the input data to the grammar), whereas for `Control<>`, at least initially, the provided default will often be sufficient.
 

@@ -28,7 +28,7 @@ PEGTL Documentation
   * [UTF-32 Rules](Rule-Reference#utf-32-rules)
   * [Full Index](Rule-Reference#full-index)
 * [Parser Reference](Parser-Reference)
-  * [Input and Errors](Parser-Reference#input-and-errors)
+  * [Input and Copying](Parser-Reference#input-and-copying)
   * [Parser Functions](Parser-Reference#parser-functions)
   * [Tracer Functions](Parser-Reference#tracer-functions)
   * [Parser Classes](Parser-Reference#parser-classes)

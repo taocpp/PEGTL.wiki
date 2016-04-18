@@ -182,6 +182,11 @@ These rules are in namespace `::pegtl`.
 * Matches a non-empty list of `R` separated by `S` with optional trailing `S` and padding `P` inside the list.
 * Equivalent to `seq< list< R, S, P >, opt< star< P >, S > >`.
 
+###### `minus< M, S >`
+
+* Succeeds if `M` matches, and then `S` does **not** match all of the input that `M` matched.
+* Ignores `S` for the [grammar analysis](Grammar-Analysis).
+
 ###### `must< R... >`
 
 * Equivalent to `seq< R... >`, but:
@@ -641,6 +646,7 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`list_tail< R, S >`](#list_tail-r-s-) <sup>[(convenience)](#convenience)</sup>
 * [`list_tail< R, S, P >`](#list_tail-r-s-p-) <sup>[(convenience)](#convenience)</sup>
 * [`lower`](#lower) <sup>[(ascii rules)](#ascii-rules)</sup>
+* [`minus< M, S >`](#minus-m-s-) <sup>[(convenience)](#convenience)</sup>
 * [`must< R... >`](#must-r-) <sup>[(convenience)](#convenience)</sup>
 * [`not_at< R... >`](#not_at-r-) <sup>[(combinators)](#combinators)</sup>
 * [`not_one< C, ... >`](#not_one-c--) <sup>[(ascii rules)](#ascii-rules)</sup>

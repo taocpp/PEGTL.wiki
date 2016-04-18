@@ -2,7 +2,7 @@ Parsing, i.e. matching an input with a grammar rule, by itself only indicates wh
 In order to do something useful with the input, it is usually necessary to attach user-defined *actions* to one or more rules.
 An action is *applied* whenever its *anchor point*, i.e. the rule to which the action is attached, succeeds.
 Applying an action means that its static `apply()`-method is called.
-The first argument to an action application is always an instance of class `input` that represents the portion of the input consumed by the successful match of the rule.
+The first argument to an action application is always an instance of class `pegtl::action_input` that represents the portion of the input consumed by the successful match of the rule.
 
 ## Contents
 
@@ -36,7 +36,7 @@ As mentioned above, this input contains references to the matched portion of the
 ```c++
 template<> struct my_actions< pegtl::plus< pegtl::digit > >
 {
-   static void apply( const pegtl::input & in )
+   static void apply( const pegtl::action_input & in )
    {
       // Called whenever a call to pegtl::plus< pegtl::digit >
       // in the grammar succeeds.
@@ -61,7 +61,7 @@ For example, in a practical grammar the example from above might use a second ar
 ```c++
 template<> struct my_actions< pegtl::plus< pegtl::digit > >
 {
-   static void apply( const pegtl::input & in,
+   static void apply( const pegtl::action_input & in,
                       std::vector< std::string > & digit_strings )
    {
       digit_strings.push_back( in.string() );

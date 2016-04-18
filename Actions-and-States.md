@@ -30,8 +30,8 @@ To attach an action to `Rule`, this class template has to be specialised for `Ru
 
 2. An *appropriate* static `apply()`-method has to be implemented.
 
-The `apply()`-method has to take a const-reference to an instance of `pegtl::input` as first argument.
-As mentioned above, this input contains references to the matched portion of the input; its `line` and `column` indicate the line number and (byte) offset of where the rule succeeded in the input.
+The `apply()`-method has to take a const-reference to an instance of `pegtl::action_input` as first argument.
+As mentioned above, this input contains references to the matched portion of the input; its `line()` and `byte_in_line()` indicate the line number and (byte) offset of where the rule succeeded in the input.
 
 ```c++
 template<> struct my_actions< pegtl::plus< pegtl::digit > >
@@ -43,6 +43,11 @@ template<> struct my_actions< pegtl::plus< pegtl::digit > >
    }
 }
 ```
+
+Actions often need to store and/or reference portions of the input for after the parsing run, for example when an abstract syntax tree is generated.
+Some of the syntax tree nodes will contain portions of the input, for example for a variable name in a script language that needs to be stored in the syntax tree just as it occurs in the input data.
+
+The **default safe choice** is to copy the matched portions of the input data that are passed to an action (as instance of class `pegtl::action_input`) by storing a deep copy of the data as `std::string`, as obtained by `pegtl::action_input::string()`, in the data structures built while parsing.
 
 ## States
 

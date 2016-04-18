@@ -4,7 +4,7 @@ In these cases a custom grammar rule, i.e. a class with a static `match()`-metho
 When implementing a custom rule class, it is important to remember that the input passed to a rules' `match()`-method represents the *remainder* of the complete input.
 At the beginning of a parsing run, the input represents the complete data-to-be-parsed.
 During the parsing run, many rules *consume* the data that matched from the input.
-Consuming data from an input advances the pointer to the data that `input::begin()` returns, and decrements the size by the same amount.
+Consuming data from an input advances the pointer to the data that the input's `begin()`-method returns, and decrements the size by the same amount.
 
 The PEGTL makes one important assumption about all parsing rules; if a call to a `match()`-method does not return with `true` then the rule **must not** have consumed input.
 For performance reasons this assumption is neither ensured nor verified by the PEGTL.
@@ -23,7 +23,8 @@ Rules with the simplified interface are called without the states as arguments.
 ```c++
 struct simple_rule
 {
-   static bool match( pegtl::input & in ) { ... }
+   template< typename Input >
+   static bool match( Input & in ) { ... }
 };
 ```
 
@@ -45,9 +46,10 @@ namespace modulus
       static_assert( M > 1, "Modulus must be greater than 1" );
       static_assert( R < M, "Remainder must be less than modulus" );
 
-      static bool match( pegtl::input & in )
+      template< typename Input >
+      static bool match( Input & in )
       {
-         if ( in.size() ) {
+         if ( ! in.empty() ) {
             if ( ( ( * in.begin() ) % M ) == R ) {
                in.bump( 1 );
                return true;
@@ -70,7 +72,7 @@ The remainder of the program checks that all characters of `argv[ 1 ]` are equal
 int main( int argc, char * argv[] )
 {
    if ( argc > 1 ) {
-      pegtl::parse< modulus::grammar >( 1, argv );
+      pegtl::parse_arg< modulus::grammar >( 1, argv );
    }
    return 0;
 }
@@ -94,8 +96,9 @@ struct complex_rule
    template< pegtl::apply_mode A,
              template< typename ... > class Action,
              template< typename ... > class Control,
+             typename Input,
              typename ... States >
-   static bool match( pegtl::input & in, States & ... )
+   static bool match( Input & in, States & ... )
    { ... }
 };
 ```
@@ -131,7 +134,8 @@ The action stores the matched string that corresponds to `"foo"` in a string var
 
    template<> struct action< pegtl::plus< pegtl::not_one< '[' > > >
    {
-      static void apply( const pegtl::input & in,
+      template< typename Input >
+      static void apply( const Input & in,
                          std::string & long_literal_mark,
                          const std::string & )
       {
@@ -162,12 +166,13 @@ The custom rule itself
    {
       template< pegtl::apply_mode A,
                 template< typename ... > class Action,
-                template< typename ... > class Control >
-      static bool match( pegtl::input & in,
+                template< typename ... > class Control
+                typename Input >
+      static bool match( Input & in,
                          const std::string & long_literal_mark,
                          const std::string & )
       {
-         if ( in.size() >= long_literal_mark.size() ) {
+         if ( in.size( long_literal_mark.size() ) >= long_literal_mark.size() ) {
             if ( ::memcmp( in.begin(),
                            long_literal_mark.data(),
                            long_literal_mark.size() ) == 0 ) {
@@ -195,7 +200,8 @@ In this case the rule `long_literal_body` is redundant, however real-world examp
 
    template<> struct action< long_literal_body >
    {
-      static void apply( const pegtl::input & in,
+      template< typename Input >
+      static void apply( const Input & in,
                          const std::string &,
                          std::string & long_literal_body )
       {
@@ -214,10 +220,10 @@ int main( int argc, char * argv[] )
    if ( argc > 1 ) {
       std::string long_literal_mark;
       std::string long_literal_body;
-      pegtl::parse< dynamic::grammar,
-                    dynamic::action >( 1, argv
-                                       long_literal_mark,
-                                       long_literal_body );
+      pegtl::parse_arg< dynamic::grammar,
+                        dynamic::action >( 1, argv
+                                           long_literal_mark,
+                                           long_literal_body );
       std::cout << "long literal mark was: "
                 << long_literal_mark
                 << std::endl;

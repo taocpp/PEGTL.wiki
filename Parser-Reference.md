@@ -13,12 +13,12 @@ In order to allow for error messages of the form "error in file F1 line L1 inclu
 
 ## Contents
 
-  * [Input and Copying](#input-and-copying)
+  * [Input Data](#input-data)
   * [Parser Functions](#parser-functions)
   * [Tracer Functions](#tracer-functions)
   * [Parser Classes](#parser-classes)
 
-## Input and Copying
+## Input Data
 
 During a parsing run, the PEGTL uses the an *input* class, e.g. `pegtl::memory_input`, to reference, and pass around references to, (portions of) the input data.
 

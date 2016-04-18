@@ -46,7 +46,7 @@ p.parse< my_grammar >( s );
 
 All of the following parser functions reside in namespace `pegtl`.
 
-#### Memory Parser Functions
+#### Input Parser Functions
 
 The first functions take an already initialised instance of an input class and parses it with the given `Rule`, `Action` and `Control`.
 
@@ -58,7 +58,19 @@ template< typename Rule,
           typename ... States >
 bool parse_input( Input & in,
                   States && ... st );
+
+template< typename Rule,
+          template< typename ... > class Action = nothing,
+          template< typename ... > class Control = normal,
+          typename Outer,
+          typename Input,
+          typename ... States >
+bool parse_input_nested( const Outer & oi,
+                         Input & in,
+                         States && ... st );
 ```
+
+#### Memory Parser Functions
 
 The following parse functions only keep a reference to a memory block and **do not copy** the input data!
 
@@ -101,16 +113,6 @@ bool parse_arg( const int argn,
 #### Nested Memory Parser Functions
 
 ```c++
-template< typename Rule,
-          template< typename ... > class Action = nothing,
-          template< typename ... > class Control = normal,
-          typename Outer,
-          typename Input,
-          typename ... States >
-bool parse_input_nested( const Outer & oi,
-                         Input & in,
-                         States && ... st );
-
 template< typename Rule,
           template< typename ... > class Action = nothing,
           template< typename ... > class Control = normal,

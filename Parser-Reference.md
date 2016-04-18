@@ -30,14 +30,9 @@ When dealing with, or implementing, *any* function that is called with an instan
 
 This holds true for `parse()`-functions, rules' (`match()`-functions), actions' (`apply()`-functions) and all [control-hooks](Control-Hooks).
 
-Most frequently actions needs to store and/or reference portions of the input for after the parsing run, for example when an abstract syntax tree is generated.
-Some of the syntax tree nodes will contain portions of the input, for example for a variable name in a script language that needs to be stored in the syntax tree just as it occurs in the input data.
-
-The **default safe choice** is to copy the matched portions of the input data that are passed to an action (as instance of class `pegtl::action_input`) by storing a deep copy of the data as `std::string`, as obtained by `pegtl::action_input::string()`, in the data structures built while parsing.
-
 In some cases it might be necessary to use highly optimised data structures that do not copy the input data, which makes it necessary to ensure that the lifetime of the input data, i.e. the validity of all pointers and references to the input data, exceeds the lifetime of the generated data structure:
 
-The parsing of files is performed with parsing classes, rather than stand-alone parsing functions, that allow extending the lifetime of the input data beyond the call to the `parse()`-function.
+The parsing of files is performed with [parser classes](#parser-classes), rather than stand-alone functions, that allow extending the lifetime of the input data beyond the call to the `parse()`-function.
 
 ```c++
 pegtl::file_parser p( "path/to/file" );

@@ -29,6 +29,7 @@ namespace pegtl
 ```
 
 This communicates to the input that the rule requires to inspect and consume up to `amount` bytes, and it will attempt to fill the buffer accordingly.
+The returned `size()`, and the distance from `end()` to `begin()`, can also be larger than the requested amounts.
 
 On the other hand the `discard()`-method of class `pegtl::buffer_input` discards all data in the buffer that precedes the current `begin()`-point.
 Any remaining data is moved to the beginning of the buffer and the `begin()`-point is updated.

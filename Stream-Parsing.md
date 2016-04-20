@@ -48,7 +48,7 @@ B + maximum         end of buffer space
 
 A discard moves the data in the buffer such that `X` is zero.
 
-## Other Data Sources
+## Custom Data Sources
 
 The PEGTL contains a set of stream parser functions that take care of everything (except discarding data from the buffer, see above) for certain data sources.
 In order to support other data sources, it is necessary to create a custom input class, usually by creating a suitable *reader* class that can be supplied as template argument to class `pegtl::buffer_input`.
@@ -60,3 +60,11 @@ std::function< std::size_t( char *, const std::size_t ) >
 ```
 
 The arguments and return value are similar as for other `read()`-style functions, with the arguments being a pointer where to read the data to and the number of bytes to read, and the return value being the number of bytes actually read. Reaching the end of the input should be the only reason for the reader to return zero.
+
+The steps required to use a custom reader for a parsing run are:
+
+1. Create a suitable reader class `Reader` (or function).
+2. Create an instance of class `pegtl::buffer_input< Reader >` using the fact that the `buffer_input`'s constructor can pass arbitrary arguments to the embedded reader instance.
+3. Call `pegtl::parse_input()` (or `pegtl::parse_input_nested()`) with the previously created `buffer_input` instance.
+
+The included examples for C- and C++-style streams can also be used as reference on how to create and use suitable readers, simply grep for `cstream` and `istream` in the PEGTL source code.

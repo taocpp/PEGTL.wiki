@@ -148,7 +148,7 @@ bool parse_string_nested( const Outer & io,
 
 #### Stream Parser Functions
 
-Please read [the page on stream parsing](Stream-Parsing) for details on the `maximum` argument, and **how to prepare a grammar for incremental parsing support**.
+Please read [Incremental Input](Incremental-Input) for details on the `maximum` argument, and **how to prepare a grammar for incremental input support** using the `discard`-rule.
 
 * The `parse_stdin()` function calls `parse_cstream()` with the appropriate arguments.
 * The `parse_cstring()` function performs incremental parsing until a terminating `\0`-byte is found, it does not call `strlen()` or similar to determine the length of the string (as would be required for one of the memory parser functions above).

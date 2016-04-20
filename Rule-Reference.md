@@ -57,13 +57,13 @@ These rules are in namespace `::pegtl`.
 
 * Equivalent to `success`, but:
 * Calls the input's `discard()`-method.
-* See [Stream Parsing](Stream-Parsing) for details.
+* See [Incremental Input](Incremental-Input) for details.
 
 ###### `discard_if< R... >`
 
 * Equivalent to `seq< R... >, but:
 * Calls the input's `discard()`-method on success.
-* See [Stream Parsing](Stream-Parsing) for details.
+* See [Incremental Input](Incremental-Input) for details.
 
 ###### `enable< R... >`
 
@@ -73,7 +73,7 @@ These rules are in namespace `::pegtl`.
 ###### `require< Num >`
 
 * Succeeds if at least `Num` further input bytes are available.
-* With [Stream Parsing](Stream-Parsing) reads the bytes into the buffer. 
+* With [Incremental Input](Incremental-Input) reads the bytes into the buffer. 
 
 ###### `state< S, R... >`
 

@@ -644,8 +644,8 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`control< C, R... >`](#control-c-r-) <sup>[(meta rules)](#meta-rules)</sup>
 * [`digit`](#digit) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`disable< R... >`](#disable-r-) <sup>[(meta rules)](#meta-rules)</sup>
-* [`discard`(#discard) <sup>[(meta rules)](#meta-rules)</sup>
-* [`discard_if< R... >`(#discard-r-) <sup>[(meta rules)](#meta-rules)</sup>
+* [`discard`](#discard) <sup>[(meta rules)](#meta-rules)</sup>
+* [`discard_if< R... >`](#discard-r-) <sup>[(meta rules)](#meta-rules)</sup>
 * [`enable< R... >`](#enable-r-) <sup>[(meta-rules)](#meta-rules)</sup>
 * [`eof`](#eof) <sup>[(atomic rules)](#atomic-rules)</sup>
 * [`eol`](#eol) <sup>[(ascii rules)](#ascii-rules)</sup>

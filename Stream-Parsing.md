@@ -1,22 +1,62 @@
 The core of the PEGTL is optimised for parsing single contiguous blocks of memory, e.g. `mmap(2)ed` files or `std::string`s.
 
-In cases where the input does not fit into memory, or there are other reasons to not buffer *everything* before starting a parsing run, it is possible, with a little help from the grammar, to perform a kind of *incremental* parsing.
+In cases where the input does not fit into memory, or there are other reasons to not create a single memory block containing all input data, it is possible, with a little help from the grammar, to use the stream parsing facilities of the PEGTL for incremental parsing.
 
-## Grammar and Buffering
+## Grammars and Buffering
 
-A buffer is used to keep a portion of the input data in contiguous memory.
+A buffer is used to keep a portion of the input data in a contiguous memory block.
 The buffer is allocated at the begin of the parsing run with a user-supplied maximum size.
 
-This maximum size must be chosen depending on the grammar and on the actions, and ensure that, in practice, it can hold enough data to invoke all actions, and to perform expected backtracking.
+The maximum buffer size usually depends on the grammar, the actions and the input data.
+It must be chosen large enough to keep the data required for all backtracking and all action invocations that will occur between buffer data being discarded.
 
 The buffer is automatically filled by the parsing rules that require input data, however **discarding data from the buffer is** (currently) **not automatic**:
 The grammar has to call the [`discard`](Rule-Reference#discard) and [`discard_if<>`](Rule-Reference#discard_if-r-) in appropriate places.
+
+More precisely, each rule that uses one of the following methods on the input will indirectly make a corresponding call to `pegtl::buffer_input::require( amount )`. The `empty()`-method uses an implicit amount of 1.
+
+```c++
+namespace pegtl
+{
+   template< class Reader > class buffer_input
+   {
+      empty();
+      size( const std::size_t amount );
+      end( const std::size_t amount );
+      ...
+   };
+}
+```
+
+This communicates to the input that the rule requires to inspect and consume up to `amount` bytes, and it will attempt to fill the buffer accordingly.
+
+On the other hand the `discard()`-method of class `pegtl::buffer_input` discards all data in the buffer that precedes the current `begin()`-point.
+Any remaining data is moved to the beginning of the buffer and the `begin()`-point is updated.
+**A discard invalidates all pointers to the input's data, including those contained in other input objects.**
+
+```
+Buffer Memory Layout
+
+B                   begin of buffer space
+:
+B + X               begin of unconsumed buffered data as per begin()
+:
+B + X + size( 0 )   end of unconsumed buffered data as per end( 0 )
+:
+B + maximum         end of buffer space
+```
+
+A discard moves the data in the buffer such that `X` is zero.
 
 ## Other Data Sources
 
 The PEGTL contains a set of stream parser functions that take care of everything (except discarding data from the buffer, see above) for certain data sources.
 In order to support other data sources, it is necessary to create a custom input class, usually by creating a suitable *reader* class that can be supplied as template argument to class `pegtl::buffer_input`.
 
-The reader class can be anything, including a `std::function`, that can be called (to be continued...)
+The reader class can be anything that can be called like the following standard function wrapper:
 
-...
+```c++
+std::function< std::size_t( char *, const std::size_t ) >
+```
+
+The arguments and return value are similar as for other `read()`-style functions, with the arguments being a pointer where to read the data to and the number of bytes to read, and the return value being the number of bytes actually read. Reaching the end of the input should be the only reason for the reader to return zero.

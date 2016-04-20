@@ -32,6 +32,7 @@ PEGTL Documentation
   * [Parser Functions](Parser-Reference#parser-functions)
   * [Tracer Functions](Parser-Reference#tracer-functions)
   * [Parser Classes](Parser-Reference#parser-classes)
+* [Stream Parsing](Stream-Parsing)
 * [Contrib and Examples](Contrib-and-Examples)
   * [Contrib](Contrib-and-Examples#contrib)
   * [Examples](Contrib-and-Examples#examples)

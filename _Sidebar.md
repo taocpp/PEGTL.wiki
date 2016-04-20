@@ -8,7 +8,7 @@
 [Errors and Exceptions](Errors-and-Exceptions)<br>
 [Rule Reference](Rule-Reference)<br>
 [Parser Reference](Parser-Reference)<br>
-[Stream Parsing](Stream-Parsing)<br>
+[Incremental Input](Incremental-Input)<br>
 [Contrib and Examples](Contrib-and-Examples)<br>
 [Control Hooks](Control-Hooks)<br>
 [Advanced Rules](Advanced-Rules)<br>

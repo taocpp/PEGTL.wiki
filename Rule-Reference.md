@@ -53,10 +53,27 @@ These rules are in namespace `::pegtl`.
 * Equivalent to `seq< R... >`, but:
 * Disables all actions.
 
+###### `discard`
+
+* Equivalent to `success`, but:
+* Calls the input's `discard()`-method.
+* See [Stream Parsing](stream-parsing) for details.
+
+###### `discard_if< R... >`
+
+* Equivalent to `seq< R... >, but:
+* Calls the input's `discard()`-method on success.
+* See [Stream Parsing](stream-parsing) for details.
+
 ###### `enable< R... >`
 
 * Equivalent to `seq< R... >`, but:
 * Enables all actions (if any).
+
+###### `require< Num >`
+
+* Succeeds if at least `Num` further input bytes are available.
+* With [Stream Parsing](stream-parsing) reads the bytes into the buffer. 
 
 ###### `state< S, R... >`
 
@@ -627,6 +644,8 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`control< C, R... >`](#control-c-r-) <sup>[(meta rules)](#meta-rules)</sup>
 * [`digit`](#digit) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`disable< R... >`](#disable-r-) <sup>[(meta rules)](#meta-rules)</sup>
+* [`discard`(#discard) <sup>[(meta rules)](#meta-rules)</sup>
+* [`discard_if< R... >`(#discard-r-) <sup>[(meta rules)](#meta-rules)</sup>
 * [`enable< R... >`](#enable-r-) <sup>[(meta-rules)](#meta-rules)</sup>
 * [`eof`](#eof) <sup>[(atomic rules)](#atomic-rules)</sup>
 * [`eol`](#eol) <sup>[(ascii rules)](#ascii-rules)</sup>
@@ -687,6 +706,7 @@ Unaligned memory is no problem on x86 compatible processors; on some other archi
 * [`rep_min< Min, R, ... >`](#rep_min-min-r--) <sup>[(convenience)](#convenience)</sup>
 * [`rep_min_max< Min, Max, R... >`](#rep_min_max-min-max-r-) <sup>[(convenience)](#convenience)</sup>
 * [`rep_opt< Num, R... >`](#rep_opt-num-r-) <sup>[(convenience)](#convenience)</sup>
+* [`require< Num >`](#require-num-) <sup>[(meta-rules)](#meta-rules)</sup>
 * [`seq< R... >`](#seq-r-) <sup>[(combinators)](#combinators)</sup>
 * [`seven`](#seven) <sup>[(ascii rules)](#ascii-rules)</sup>
 * [`shebang`](#shebang) <sup>[(ascii rules)](#ascii-rules)</sup>

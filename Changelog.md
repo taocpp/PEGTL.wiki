@@ -5,12 +5,14 @@
 Released in the future
 
 * Added new combinator class `minus< M, S >`.
-* Added support for C streams, i.e. `std::FILE *`.
-* Added support for C++ streams, i.e. `std::istream`.
-* Added support for user-defined incremental input readers.
+* Added support for custom incremental input readers.
+* Added support for parsing C streams, i.e. `std::FILE *`.
+* Added support for parsing C++ streams, i.e. `std::istream`.
+* Added incremental input support rules `discard` and `discard_if`.
 * Removed the `begin` member from class `position_info`.
 * Refactored the `input` class into multiple classes.
 * Refactored the handling of nested parsing.
+* Renamed some parsing front-end functions.
 
 #### 1.3.1
 

@@ -146,7 +146,7 @@ bool parse_string_nested( const Outer & io,
                           States && ... st );
 ```
 
-#### Streaming Parser Functions
+#### Stream Parser Functions
 
 Please read [the page on stream parsing](Stream-Parsing) for details on the `maximum` argument, and **how to prepare a grammar for incremental parsing support**.
 
@@ -189,7 +189,7 @@ bool parse_istream( std::istream & stream,
                     States && ... st );
 ```
 
-#### Nested Streaming Parser Functions
+#### Nested Stream Parser Functions
 
 ```c++
 template< typename Rule,

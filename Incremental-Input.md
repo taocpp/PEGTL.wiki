@@ -1,5 +1,4 @@
-The PEGTL version 1.y is designed and optimised for parsing single contiguous blocks of memory, e.g. a file content made available via `mmap(2)`, or the contents of a `std::string`.
-
+The PEGTL versions 1.y are designed and optimised for parsing single contiguous blocks of memory, e.g. a file content made available via `mmap(2)`, or the contents of a `std::string`.
 
 In cases where the input does not fit into memory, or there are other reasons to not create a single memory block containing all input data, it is however possible, with a little help from the grammar, to perform incremental parsing, i.e. where the data is incrementally made available like when reading from a stream.
 

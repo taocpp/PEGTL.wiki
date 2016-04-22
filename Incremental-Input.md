@@ -31,6 +31,9 @@ namespace pegtl
 This communicates to the input that the rule requires to inspect and consume up to `amount` bytes, and it will attempt to fill the buffer accordingly.
 The returned `size()`, and the distance from `begin()` to `end()`, can also be larger than the requested amounts.
 
+For example the rule `pegtl::ascii::eol`, which checks for both `"\r\n"` and "`\n`", calls `size(2)` because it needs to inspect up to two bytes.
+Depending on whether the result of `size(2)` is `0`, `1` or `2` it will choose which of these two sequences it can attempt to match.
+
 On the other hand the `discard()`-method of class `pegtl::buffer_input` discards all data in the buffer that precedes the current `begin()`-point.
 Any remaining data is moved to the beginning of the buffer and the `begin()`-point is updated.
 **A discard invalidates all pointers to the input's data, including those contained in other input objects.**

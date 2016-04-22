@@ -79,10 +79,10 @@ If we then assume that our grammar `my_grammar` contains the rule `pegtl::plus< 
 ```c++
 const std::string parsed_data = ...;
 std::vector< std::string > digit_strings;
-pegtl::parse< my_grammar,
-              my_actions >( parsed_data,
-                            "data-source-name",
-                            digit_strings );
+pegtl::parse_string< my_grammar,
+                     my_actions >( parsed_data,
+                                  "data-source-name",
+                                  digit_strings );
 ```
 
 to collect all `digit_strings` that were detected by the grammar, i.e. the vector will contain one string for every time that the `pegtl::plus< pegtl::digit >` rule was matched against the input.
@@ -102,10 +102,10 @@ an action class template can be specialised for `foo` or for `pegtl::one< '*' >`
 
 (The method is called on class `foo`, which happens to inherit `match()` from `pegtl::plus< pegtl::one< '*' > >`, however base classes are not taken into consideration by the C++ language when choosing a specialisation.)
 
-To then use these actions in a parsing run, simply pass them as additional template parameter to a parsing function.
+To then use these actions in a parsing run, simply pass them as additional template parameter to one of the parser functions defined in `pegtl/parser.hh`, e.g. `parse_string()`.
 
 ```c++
-pegtl::parse< my_grammar, my_actions >( ... );
+pegtl::parse_string< my_grammar, my_actions >( ... );
 ```
 
 ## Changing Actions
@@ -115,16 +115,18 @@ The action class template can be changed within a grammar using the `enable` and
 For example the following two lines effectively do the same thing, namely parse with `my_grammar` as top-level parsing rule without invoking actions (except if `enable` is used somewhere within the grammar).
 
 ```c++
-pegtl::parse< my_grammar >( ... );
-pegtl::parse< pegtl::disable< my_grammar >, my_actions >( ... );
+pegtl::parse_string< my_grammar >( ... );
+pegtl::parse_string< pegtl::disable< my_grammar >, my_actions >( ... );
 ```
 
 Similarly the following two lines both start parsing `my_grammar` with `my_actions` (again with the caveat that the action class might be changed within the grammar).
 
 ```c++
-pegtl::parse< my_grammar, my_actions >( ... );
-pegtl::parse< pegtl::enable< my_actions, my_grammar > >( ... );
+pegtl::parse_string< my_grammar, my_actions >( ... );
+pegtl::parse_string< pegtl::enable< my_actions, my_grammar > >( ... );
 ```
+
+As usual this applies not just to `parse_string()`, but equally to all parser functions defined in `pegtl/parser.hh` or the `parse()` member methods of the parser classes documented in [Parser Reference](Parser-Reference).
 
 User-defined parsing rules can use `enable<>` and `disable<>` just like any other combinator rules, for example:
 
